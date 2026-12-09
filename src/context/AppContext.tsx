@@ -66,7 +66,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [promoApplied, setPromoApplied] = useState(true);
   const [pairPoints, setPairPoints] = useState(412);
   const [clubActivated, setClubActivated] = useState(true);
-  const [foundSpots, setFoundSpots] = useState<HiddenSpotId[]>(['home', 'journal', 'florals']);
+  const [foundSpots, setFoundSpots] = useState<HiddenSpotId[]>([]);
   const [waitlistShoes, setWaitlistShoes] = useState<string[]>([]);
   const [rideCouponUnlocked, setRideCouponUnlocked] = useState(false);
   const [doxyBalloonOpen, setDoxyBalloonOpen] = useState(true);

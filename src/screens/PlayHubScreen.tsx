@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/catalog';
 import { useApp } from '../context/AppContext';
-import { HiddenSpotId } from '../types';
+import { HiddenSpotId, ScreenId } from '../types';
 import {
   BottomTabBar,
   DoxyFab,
@@ -15,22 +15,23 @@ interface ParadoxSpot {
   top: string;
   left: string;
   detail: string;
+  badgeBg: string;
 }
 
 const PARADOX_SPOTS: ParadoxSpot[] = [
-  { id: 1, label: 'Swap star stud', top: '18%', left: '24%', detail: '★' },
-  { id: 2, label: 'Missing mirror', top: '42%', left: '66%', detail: '◇' },
-  { id: 3, label: 'Extra lace loop', top: '60%', left: '34%', detail: '∞' },
-  { id: 4, label: 'Flamingo heel dot', top: '76%', left: '72%', detail: '●' },
-  { id: 5, label: 'Hidden question', top: '28%', left: '78%', detail: '?' },
+  { id: 1, label: 'Star sticker', top: '20%', left: '22%', detail: '★', badgeBg: 'bg-butter-yellow text-ink' },
+  { id: 2, label: 'Extra mirror gem', top: '44%', left: '64%', detail: '◆', badgeBg: 'bg-teal text-ink' },
+  { id: 3, label: 'Infinity loop', top: '62%', left: '34%', detail: '∞', badgeBg: 'bg-lilac text-ink' },
+  { id: 4, label: 'Marigold sole dot', top: '76%', left: '72%', detail: '●', badgeBg: 'bg-peach text-ink' },
+  { id: 5, label: 'Hidden ? charm', top: '26%', left: '78%', detail: '?', badgeBg: 'bg-pink text-ink' },
 ];
 
-const ALL_SPOTS: Array<{ id: HiddenSpotId; label: string }> = [
-  { id: 'home', label: 'Home' },
-  { id: 'pair', label: 'Pair Studio' },
-  { id: 'journal', label: 'Journal' },
-  { id: 'florals', label: 'Florals' },
-  { id: 'play', label: 'Play Hub' },
+const ALL_SPOTS: Array<{ id: HiddenSpotId; label: string; screen: ScreenId }> = [
+  { id: 'home', label: 'Home', screen: 'home' },
+  { id: 'pair', label: 'Pair Studio', screen: 'pair' },
+  { id: 'journal', label: 'Journal', screen: 'journal' },
+  { id: 'florals', label: 'Florals', screen: 'classic-florals' },
+  { id: 'play', label: 'Play Hub', screen: 'play' },
 ];
 
 const BRICK_COLORS = [
@@ -194,6 +195,7 @@ function BrickBreakerGame({
 
 export function PlayHubScreen() {
   const {
+    navigate,
     pairPoints,
     addPairPoints,
     foundSpots,
@@ -204,24 +206,34 @@ export function PlayHubScreen() {
   } = useApp();
 
   const [mode, setMode] = useState<'hub' | 'spot' | 'ride'>('hub');
-  const [foundDiffs, setFoundDiffs] = useState<number[]>([1, 2]);
+  const [foundDiffs, setFoundDiffs] = useState<number[]>([]);
   const [hintId, setHintId] = useState<number | null>(null);
   const [spotBonusClaimed, setSpotBonusClaimed] = useState(false);
+  const [pulsePlaySpot, setPulsePlaySpot] = useState(false);
 
   const sneaker = PRODUCTS[0];
 
-  const handleDiffClick = (id: number) => {
-    if (foundDiffs.includes(id)) return;
-    const next = [...foundDiffs, id];
+  const handleDiffClick = (spot: ParadoxSpot) => {
+    if (foundDiffs.includes(spot.id)) return;
+    const next = [...foundDiffs, spot.id];
     setFoundDiffs(next);
     setHintId(null);
-    if (next.length === 5 && !spotBonusClaimed) {
-      setSpotBonusClaimed(true);
-      addPairPoints(25);
-      showToast('Nailed it! +25 bonus Pair Points');
+    if (next.length === PARADOX_SPOTS.length) {
+      if (!spotBonusClaimed) {
+        setSpotBonusClaimed(true);
+        addPairPoints(25);
+        showToast('All 5 spotted! +25 bonus Pair Points');
+      } else {
+        showToast('All 5 differences spotted again!');
+      }
     } else {
-      showToast(`Found difference ${next.length} of 5!`);
+      showToast(`Found ${next.length} of 5: ${spot.label}`);
     }
+  };
+
+  const handleResetSpot = () => {
+    setFoundDiffs([]);
+    setHintId(null);
   };
 
   const handleHint = () => {
@@ -231,7 +243,7 @@ export function PlayHubScreen() {
       return;
     }
     setHintId(remaining.id);
-    showToast(`Hint: Check "${remaining.label}"`);
+    showToast(`Hint: Look for the ${remaining.label}`);
   };
 
   const playSpotFound = foundSpots.includes('play');
@@ -250,10 +262,15 @@ export function PlayHubScreen() {
               <div className="flex items-center gap-gutter-xs">
                 <button
                   type="button"
-                  onClick={() => discoverSpot('play')}
+                  onClick={() => {
+                    setPulsePlaySpot(false);
+                    discoverSpot('play');
+                  }}
                   aria-label="Secret Pair Points sticker"
                   className={`nb-border-sm ${
                     playSpotFound ? 'bg-butter-yellow text-ink' : 'bg-ink text-pink'
+                  } ${
+                    pulsePlaySpot && !playSpotFound ? 'ring-4 ring-butter-yellow animate-bounce' : ''
                   } rounded-full w-8 h-8 flex items-center justify-center font-headline text-headline-md cursor-pointer`}
                 >
                   ?
@@ -273,7 +290,7 @@ export function PlayHubScreen() {
                 </span>
               </div>
               <p className="font-body text-body-sm text-ink">
-                A new game every month. Find the hidden differences between two sneakers and win bonus Pair Points.
+                Compare two sneakers side by side, tap all 5 extra quirks on Sneaker B, and win +25 bonus Pair Points.
               </p>
               <button
                 type="button"
@@ -286,29 +303,48 @@ export function PlayHubScreen() {
 
             {/* Card 2: Find the ? (Pink) */}
             <article className="nb-card bg-pink text-ink rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
-              <h2 className="font-headline text-headline-md uppercase">Find the ?</h2>
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <h2 className="font-headline text-headline-md uppercase">Find the ?</h2>
+                <span className="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-0.5 font-label text-label-sm uppercase tabular-nums">
+                  {foundSpots.length} / 5 found · +{foundSpots.length * 5} pts
+                </span>
+              </div>
               <p className="font-body text-body-sm text-ink">
-                A hidden question mark lives in posts, boxes and cards. Spot it, tag us, collect 5 Pair Points.
+                A secret dark <span className="font-label">?</span> sticker hides on 5 pages of the app. Tap a page below to jump there, spot the <span className="font-label">?</span>, and collect 5 Pair Points each.
               </p>
               <div className="flex flex-wrap items-center gap-gutter-sm my-gutter-xs">
                 {ALL_SPOTS.map((spot) => {
                   const found = foundSpots.includes(spot.id);
                   return (
-                    <span
+                    <button
                       key={spot.id}
-                      title={spot.label}
+                      type="button"
+                      onClick={() => {
+                        if (spot.id === 'play') {
+                          if (!playSpotFound) {
+                            setPulsePlaySpot(true);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            showToast('Look at the top right corner of this page and tap the ?');
+                          } else {
+                            showToast('Play Hub ? already collected!');
+                          }
+                        } else {
+                          navigate(spot.screen);
+                        }
+                      }}
                       className={`${
-                        found ? 'nb-pill bg-butter-yellow font-headline text-headline-md' : 'nb-border-sm bg-card-cream font-label text-label-sm'
-                      } text-ink rounded-full w-8 h-8 flex items-center justify-center`}
+                        found
+                          ? 'nb-pill bg-butter-yellow text-ink'
+                          : 'nb-border-sm bg-card-cream text-ink hover:bg-butter-yellow/70'
+                      } rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer inline-flex items-center gap-1.5 transition-colors`}
                     >
-                      {found ? '?' : '·'}
-                    </span>
+                      <span>{found ? '✓' : '?'}</span>
+                      <span>{spot.label}</span>
+                      {!found && <span aria-hidden="true">→</span>}
+                    </button>
                   );
                 })}
               </div>
-              <span className="font-label text-label-md uppercase tabular-nums">
-                {foundSpots.length} found · {foundSpots.length * 5} points
-              </span>
             </article>
 
             {/* Card 3: Ride & Reward (Teal) */}
@@ -331,7 +367,7 @@ export function PlayHubScreen() {
         {/* Frame A: Spot the Paradox */}
         {mode === 'spot' && (
           <div className="flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-gutter-sm">
               <button
                 type="button"
                 onClick={() => setMode('hub')}
@@ -345,56 +381,79 @@ export function PlayHubScreen() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <div className="nb-card bg-teal rounded-xl relative aspect-square overflow-hidden">
-                <SafeImage
-                  src={sneaker.img}
-                  alt="Sneaker A"
-                  className="w-full h-full object-cover"
-                  fallbackLabel={sneaker.name}
-                />
-                <span className="nb-border-sm rounded-full w-8 h-8 absolute top-6 left-10 bg-pink/35 pointer-events-none" />
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-sm uppercase text-ink/80">
+                  Sneaker A · Original
+                </span>
+                <div
+                  onClick={() => showToast('Spot and tap the extra quirks on Sneaker B!')}
+                  className="nb-card bg-teal rounded-xl relative aspect-square overflow-hidden cursor-pointer"
+                >
+                  <SafeImage
+                    src={sneaker.img}
+                    alt="Sneaker A Original"
+                    className="w-full h-full object-cover"
+                    fallbackLabel={sneaker.name}
+                  />
+                </div>
               </div>
 
-              <div className="nb-card bg-teal rounded-xl relative aspect-square overflow-hidden">
-                <SafeImage
-                  src={sneaker.img}
-                  alt="Sneaker B — tap differences"
-                  className="w-full h-full object-cover"
-                  fallbackLabel={sneaker.name}
-                />
-                {PARADOX_SPOTS.map((spot) => {
-                  const found = foundDiffs.includes(spot.id);
-                  const hinted = hintId === spot.id;
-                  return (
-                    <button
-                      key={spot.id}
-                      type="button"
-                      onClick={() => handleDiffClick(spot.id)}
-                      aria-label={spot.label}
-                      style={{ top: spot.top, left: spot.left }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center font-label text-label-sm cursor-pointer transition-transform ${
-                        found
-                          ? 'nb-border-sm bg-pink/60 text-ink scale-105'
-                          : hinted
-                          ? 'nb-pill bg-butter-yellow text-ink scale-110'
-                          : 'bg-teal/40 hover:bg-pink/40 text-ink nb-border-sm'
-                      }`}
-                    >
-                      {spot.detail}
-                    </button>
-                  );
-                })}
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-sm uppercase text-ink/80">
+                  Sneaker B · Tap 5 differences
+                </span>
+                <div className="nb-card bg-teal rounded-xl relative aspect-square overflow-hidden">
+                  <SafeImage
+                    src={sneaker.img}
+                    alt="Sneaker B — tap 5 differences"
+                    className="w-full h-full object-cover"
+                    fallbackLabel={sneaker.name}
+                  />
+                  {PARADOX_SPOTS.map((spot) => {
+                    const found = foundDiffs.includes(spot.id);
+                    const hinted = hintId === spot.id;
+                    return (
+                      <button
+                        key={spot.id}
+                        type="button"
+                        onClick={() => handleDiffClick(spot)}
+                        aria-label={spot.label}
+                        style={{ top: spot.top, left: spot.left }}
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center font-headline text-label-lg cursor-pointer transition-all ${
+                          found
+                            ? 'nb-pill bg-pink text-ink scale-110 ring-2 ring-ink'
+                            : hinted
+                            ? 'nb-pill bg-butter-yellow text-ink scale-125 animate-bounce'
+                            : `${spot.badgeBg} opacity-90 hover:scale-110 shadow-sm`
+                        }`}
+                      >
+                        {spot.detail}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-              <button
-                type="button"
-                onClick={handleHint}
-                className="nb-pill bg-lilac text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer"
-              >
-                Need a hint?
-              </button>
+              <div className="flex items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  onClick={handleHint}
+                  className="nb-pill bg-lilac text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer"
+                >
+                  Need a hint?
+                </button>
+                {foundDiffs.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleResetSpot}
+                    className="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer"
+                  >
+                    Play again
+                  </button>
+                )}
+              </div>
               <span className="nb-pill bg-butter-yellow text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase">
                 {foundDiffs.length === 5
                   ? 'Nailed it! +25 bonus Pair Points'
