@@ -8,17 +8,29 @@ import {
   SafeImage,
 } from '../components/Chrome';
 
-const SIZES = [36, 37, 38, 39, 40, 41];
+const SIZES = [35, 36, 37, 38, 39, 40, 41];
+
+const SIZE_CHART_ROWS = [
+  { euro: 35, us: 4, uk: 2, cms: '22.5' },
+  { euro: 36, us: 5, uk: 3, cms: '23' },
+  { euro: 37, us: 6, uk: 4, cms: '23.5' },
+  { euro: 38, us: 7, uk: 5, cms: '24' },
+  { euro: 39, us: 8, uk: 6, cms: '24.5' },
+  { euro: 40, us: 9, uk: 7, cms: '25' },
+  { euro: 41, us: 10, uk: 8, cms: '26' },
+];
 
 export function ProductDetailScreen() {
   const { selectedProductSlug, navigate, addToBag, showToast } = useApp();
   const product = PRODUCTS.find((p) => p.slug === selectedProductSlug) ?? PRODUCTS[5];
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [sizeChartOpen, setSizeChartOpen] = useState(false);
 
   useEffect(() => {
     setSelectedSize(null);
     setActiveSlide(0);
+    setSizeChartOpen(false);
   }, [product.slug]);
 
   const pairedProducts = product.pairWithSlugs
@@ -94,9 +106,21 @@ export function ProductDetailScreen() {
 
             {/* Size Selector */}
             <div>
-              <p className="font-label text-label-md text-ink uppercase mb-gutter-sm">
-                Size (EU)
-              </p>
+              <div className="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <p className="font-label text-label-md text-ink uppercase">
+                  Size (EU)
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSizeChartOpen(true)}
+                  className="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-0.5 font-label text-label-sm uppercase inline-flex items-center gap-1 cursor-pointer hover:bg-butter-yellow transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    straighten
+                  </span>
+                  <span>Size chart</span>
+                </button>
+              </div>
               <div className="flex flex-wrap gap-gutter-sm">
                 {SIZES.map((size) => {
                   const active = selectedSize === size;
@@ -205,6 +229,86 @@ export function ProductDetailScreen() {
           </div>
         </section>
       </main>
+
+      {/* Size Chart Modal */}
+      {sizeChartOpen && (
+        <div
+          className="fixed inset-0 bg-ink/50 z-50 flex items-center justify-center p-page-margin"
+          onClick={() => setSizeChartOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="size-chart-title"
+            className="nb-modal bg-card-cream text-ink w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-gutter-sm">
+              <h2 id="size-chart-title" className="font-headline text-headline-md uppercase">
+                SIZE CHART: WOMEN
+              </h2>
+              <button
+                type="button"
+                onClick={() => setSizeChartOpen(false)}
+                aria-label="Close size chart"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-ink hover:bg-ink/10 cursor-pointer shrink-0"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            <p className="font-body text-body-sm text-ink">
+              If you are in between sizes then choose the bigger size.
+            </p>
+
+            <div className="border border-ink rounded-sm overflow-hidden">
+              <table className="w-full border-collapse text-center font-body text-body-sm tabular-nums">
+                <thead>
+                  <tr className="bg-pink/65 font-label text-label-sm uppercase">
+                    <th className="py-gutter-sm px-2 border-b border-r border-ink">EURO</th>
+                    <th className="py-gutter-sm px-2 border-b border-r border-ink">US</th>
+                    <th className="py-gutter-sm px-2 border-b border-r border-ink">UK</th>
+                    <th className="py-gutter-sm px-2 border-b border-ink">CMS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SIZE_CHART_ROWS.map((row, idx) => {
+                    const isSelected = selectedSize === row.euro;
+                    const rowBorder = idx < SIZE_CHART_ROWS.length - 1 ? 'border-b border-ink' : '';
+                    return (
+                      <tr
+                        key={row.euro}
+                        onClick={() => {
+                          setSelectedSize(row.euro);
+                          setSizeChartOpen(false);
+                        }}
+                        className={`cursor-pointer transition-colors ${
+                          isSelected ? 'bg-butter-yellow/60 font-medium' : 'hover:bg-butter-yellow/35'
+                        }`}
+                      >
+                        <td className={`py-gutter-xs px-2 border-r border-ink ${rowBorder}`}>{row.euro}</td>
+                        <td className={`py-gutter-xs px-2 border-r border-ink ${rowBorder}`}>{row.us}</td>
+                        <td className={`py-gutter-xs px-2 border-r border-ink ${rowBorder}`}>{row.uk}</td>
+                        <td className={`py-gutter-xs px-2 ${rowBorder}`}>{row.cms}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex flex-col gap-gutter-xs">
+              <h3 className="font-headline text-headline-md uppercase">
+                HOW TO MEASURE YOUR FOOT
+              </h3>
+              <p className="font-body text-body-sm text-ink">
+                Place your foot flat on the ground. Measure the distance between A (tip of the toe)
+                and B (end of the heel) in centimetres. That&apos;s the length of your foot.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       <DoxyFab aboveTabBar={false} />
     </div>
