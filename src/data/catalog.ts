@@ -5,6 +5,8 @@ export const ASSETS = {
   doxySwirl: '/assets/aistudio/P_logo_02cde1b5.png',
   pInk: '/assets/aistudio/P_logo_02cde1b5.png',
   mithaiEditorial: '/src/assets/images/mithai_editorial_showcase_1796804659899.jpg',
+  mithaiPackaging: '/assets/aistudio/mithai_packaging.jpg',
+  floralsPackaging: '/assets/aistudio/florals_packaging.jpg',
 };
 
 export const PRODUCTS: Product[] = [

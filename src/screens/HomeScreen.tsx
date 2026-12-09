@@ -161,6 +161,52 @@ export function HomeScreen() {
           </button>
         </section>
 
+        {/* Unboxed Like a Sweet Box */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-center">
+          <div className="relative pt-gutter-sm">
+            <span
+              aria-hidden="true"
+              className="absolute -top-1 left-1/2 -translate-x-1/2 -rotate-3 w-20 h-6 bg-butter-yellow/75 z-10 pointer-events-none"
+            />
+            <div className="nb-card bg-card-cream p-gutter-sm">
+              <div className="w-full aspect-[771/699] overflow-hidden">
+                <SafeImage
+                  src={ASSETS.mithaiPackaging}
+                  alt="Mithai Collection sweet-box shoe packaging with wax seal and ingredients card"
+                  className="w-full h-full object-cover"
+                  fallbackLabel="Mithai sweet-box packaging"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-gutter-md items-start">
+            <h2 className="font-display text-display-lg-mobile md:text-headline-lg nb-teal-title uppercase">
+              UNBOXED LIKE A SWEET BOX
+            </h2>
+            <p className="font-body text-body-md text-ink">
+              Mithai Collection packaging is inspired by sweet boxes, with a wax seal and a card for
+              every pair. Classic Florals arrives in quirky, cute packaging this February.
+            </p>
+            <div className="relative pt-gutter-sm w-full max-w-xs">
+              <span
+                aria-hidden="true"
+                className="absolute -top-0.5 left-1/2 -translate-x-1/2 -rotate-3 w-16 h-5 bg-butter-yellow/75 z-10 pointer-events-none"
+              />
+              <div className="nb-card bg-card-cream p-gutter-xs">
+                <div className="w-full aspect-[294/264] overflow-hidden">
+                  <SafeImage
+                    src={ASSETS.floralsPackaging}
+                    alt="Classic Florals patterned gift box, paper bag, dustbag and care cards"
+                    className="w-full h-full object-cover"
+                    fallbackLabel="Classic Florals packaging"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Editorial & Club Strip */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
           <button
@@ -219,6 +265,75 @@ export function HomeScreen() {
             </p>
             <span className="font-label text-label-sm uppercase mt-auto">Open Club card →</span>
           </button>
+        </section>
+
+        {/* What Our Customers Say */}
+        <section className="flex flex-col gap-gutter-md">
+          <h2 className="font-display text-headline-lg-mobile md:text-headline-lg nb-teal-title uppercase">
+            WHAT OUR CUSTOMERS SAY
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <article className="nb-card bg-teal text-ink rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <p className="font-body text-body-md text-ink">
+                &ldquo;Love Pairadox! The perfect blend of Indian Craftsmanship and Experimentation. &lt;3&rdquo;
+              </p>
+              <p className="font-label text-label-sm text-ink">Happy customer, Chennai</p>
+            </article>
+            <article className="nb-card bg-pink text-ink rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <p className="font-body text-body-md text-ink">
+                &ldquo;Love the craft and it is very comfortable.&rdquo;
+              </p>
+              <p className="font-label text-label-sm text-ink">Dia, Bangalore</p>
+            </article>
+            <article className="nb-card bg-butter-yellow text-ink rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <p className="font-body text-body-md text-ink">
+                &ldquo;You will love the compliments!&rdquo;
+              </p>
+              <p className="font-label text-label-sm text-ink">Shivanya, Delhi</p>
+            </article>
+          </div>
+        </section>
+
+        {/* The Pairadox Club */}
+        <section className="flex flex-col gap-gutter-md">
+          <h2 className="font-display text-headline-lg-mobile md:text-headline-lg nb-teal-title uppercase">
+            THE PAIRADOX CLUB
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <button
+              type="button"
+              onClick={() => navigate('club')}
+              className="nb-card-dashed bg-teal text-ink rounded-2xl p-gutter-lg text-left flex flex-col gap-gutter-sm cursor-pointer hover:-translate-y-0.5 transition-transform"
+            >
+              <h3 className="font-headline text-headline-lg-mobile text-ink">Curious ?</h3>
+              <p className="font-body text-body-sm text-ink">
+                Unlocks on a single ₹5,000 order. 12 hours early access, collectable shoe charm,
+                10% pair-versary offer.
+              </p>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('club')}
+              className="nb-card-dashed bg-pink text-ink rounded-2xl p-gutter-lg text-left flex flex-col gap-gutter-sm cursor-pointer hover:-translate-y-0.5 transition-transform"
+            >
+              <h3 className="font-headline text-headline-lg-mobile text-ink">Bold !</h3>
+              <p className="font-body text-body-sm text-ink">
+                ₹12,000 spend. 24 hours early access, free socks on your birthday, 20% pair-versary
+                offer.
+              </p>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('club')}
+              className="nb-card-dashed bg-butter-yellow text-ink rounded-2xl p-gutter-lg text-left flex flex-col gap-gutter-sm cursor-pointer hover:-translate-y-0.5 transition-transform"
+            >
+              <h3 className="font-headline text-headline-lg-mobile text-ink">Paradox ∞</h3>
+              <p className="font-body text-body-sm text-ink">
+                ₹27,000 spend. 48 hours early access, co-design a shoe, embroidered card with
+                patch.
+              </p>
+            </button>
+          </div>
         </section>
       </main>
 

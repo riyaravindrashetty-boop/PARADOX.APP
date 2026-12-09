@@ -273,9 +273,9 @@ export function DoxyFab({ aboveTabBar = true }: { aboveTabBar?: boolean }) {
   const { navigate, doxyBalloonOpen, setDoxyBalloonOpen } = useApp();
   return (
     <div
-      className={`fixed left-4 ${
+      className={`fixed right-4 ${
         aboveTabBar ? 'bottom-20' : 'bottom-6'
-      } z-40 flex flex-col items-start gap-1.5`}
+      } z-40 flex items-center gap-2`}
     >
       {doxyBalloonOpen && (
         <div className="relative flex items-center">
@@ -283,7 +283,7 @@ export function DoxyFab({ aboveTabBar = true }: { aboveTabBar?: boolean }) {
             type="button"
             onClick={() => navigate('doxy-chat')}
             className="bubble-doxy bg-card-cream text-ink pl-2.5 pr-6 py-1 font-label text-[11px] leading-tight tracking-wide whitespace-nowrap cursor-pointer hover:bg-butter-yellow transition-colors"
-            style={{ borderRadius: '14px 14px 14px 4px' }}
+            style={{ borderRadius: '14px 14px 4px 14px' }}
           >
             Need help?
           </button>
