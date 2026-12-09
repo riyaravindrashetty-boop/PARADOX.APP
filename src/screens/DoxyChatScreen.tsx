@@ -241,10 +241,9 @@ export function DoxyChatScreen() {
                 </div>
 
                 {recommendedProduct && (
-                  <div className="nb-card bg-card-cream text-ink rounded-xl p-gutter-md flex items-center gap-gutter-md max-w-xs sm:max-w-sm">
+                  <div className="nb-card bg-card-cream text-ink rounded-xl p-gutter-md flex flex-col gap-gutter-sm max-w-[260px]">
                     <div
-                      className={`nb-border-sm ${recommendedProduct.bg} rounded-md shrink-0 overflow-hidden`}
-                      style={{ width: 96, height: 96 }}
+                      className={`nb-border-sm ${recommendedProduct.bg} rounded-lg w-full aspect-square overflow-hidden`}
                     >
                       <SafeImage
                         src={recommendedProduct.img}
@@ -253,10 +252,13 @@ export function DoxyChatScreen() {
                         fallbackLabel={recommendedProduct.name}
                       />
                     </div>
-                    <div className="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                    <div className="flex flex-col gap-gutter-xs">
                       <h2 className="font-label text-label-md uppercase text-ink">
                         {recommendedProduct.name}
                       </h2>
+                      <p className="font-body text-body-sm text-ink/80">
+                        {recommendedProduct.cat}
+                      </p>
                       <span className="nb-pill bg-butter-yellow text-ink font-price text-label-md rounded-full px-gutter-md py-0.5 self-start tabular-nums">
                         {recommendedProduct.label}
                       </span>

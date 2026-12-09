@@ -230,6 +230,7 @@ export function BottomTabBar() {
     { id: 'pair', label: 'Pair', icon: 'style' },
     { id: 'play', label: 'Play', icon: 'extension' },
     { id: 'club', label: 'Club', icon: 'stars' },
+    { id: 'our-story', label: 'Our Story', icon: 'auto_stories' },
   ];
 
   return (
@@ -237,9 +238,9 @@ export function BottomTabBar() {
       <div
         role="tablist"
         aria-label="Primary navigation"
-        className="nb-tab-bar bg-light-surface px-gutter-sm py-gutter-sm"
+        className="nb-tab-bar bg-light-surface px-gutter-xs sm:px-gutter-sm py-gutter-sm"
       >
-        <div className="max-w-3xl mx-auto grid grid-cols-5 gap-gutter-xs items-center">
+        <div className="max-w-3xl mx-auto grid grid-cols-6 gap-1 sm:gap-gutter-xs items-center">
           {tabs.map((tab) => {
             const active = screen === tab.id;
             return (
@@ -249,14 +250,16 @@ export function BottomTabBar() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => navigate(tab.id)}
-                className={`rounded-full py-gutter-xs flex flex-col items-center justify-center cursor-pointer transition-colors ${
+                className={`rounded-full py-gutter-xs px-1 flex flex-col items-center justify-center cursor-pointer transition-colors ${
                   active ? 'nb-tab-active bg-butter-yellow text-ink' : 'text-ink hover:bg-card-cream/70'
                 }`}
               >
                 <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                   {tab.icon}
                 </span>
-                <span className="font-label text-label-sm whitespace-nowrap">{tab.label}</span>
+                <span className="font-label text-[10px] sm:text-label-sm whitespace-nowrap">
+                  {tab.label}
+                </span>
               </button>
             );
           })}
@@ -266,14 +269,10 @@ export function BottomTabBar() {
   );
 }
 
-export function DoxyFab({ aboveTabBar = true }: { aboveTabBar?: boolean }) {
+export function DoxyFab({ aboveTabBar: _aboveTabBar = true }: { aboveTabBar?: boolean }) {
   const { navigate, doxyBalloonOpen, setDoxyBalloonOpen } = useApp();
   return (
-    <div
-      className={`fixed right-4 ${
-        aboveTabBar ? 'bottom-20' : 'bottom-6'
-      } z-40 flex items-center gap-2`}
-    >
+    <div className="fixed right-3 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex items-center gap-2">
       {doxyBalloonOpen && (
         <div className="relative flex items-center">
           <button

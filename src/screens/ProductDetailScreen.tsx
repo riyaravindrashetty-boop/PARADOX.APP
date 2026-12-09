@@ -79,17 +79,17 @@ export function ProductDetailScreen() {
 
           {/* Contiguous Purchase Module */}
           <div className="flex flex-col gap-gutter-lg">
-            {/* Title + Price + Description */}
+            {/* Title + Description + Price */}
             <div className="flex flex-col gap-gutter-sm">
-              <div className="flex items-start justify-between gap-gutter-sm">
-                <h1 className="font-display text-display-lg-mobile text-ink uppercase">
-                  {product.name}
-                </h1>
-                <span className="nb-pill bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-lg py-gutter-xs shrink-0 tabular-nums">
+              <h1 className="font-display text-display-lg-mobile text-ink uppercase">
+                {product.name}
+              </h1>
+              <p className="font-body text-body-md text-ink">{product.description}</p>
+              <div className="pt-gutter-xs">
+                <span className="nb-pill bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-lg py-gutter-xs inline-block tabular-nums">
                   {product.label}
                 </span>
               </div>
-              <p className="font-body text-body-md text-ink">{product.description}</p>
             </div>
 
             {/* Size Selector */}
@@ -173,20 +173,17 @@ export function ProductDetailScreen() {
           <h2 className="font-headline text-headline-md text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase mb-gutter-md">
             PAIR IT WITH
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div className="grid grid-cols-2 sm:grid-cols-4 items-stretch gap-gutter-md">
             {pairedProducts.map((item) => (
               <button
                 key={item.slug}
                 type="button"
                 onClick={() => navigate('product', { productSlug: item.slug })}
-                className="flex flex-col text-left cursor-pointer group"
+                className="flex flex-col h-full text-left cursor-pointer group"
               >
                 <div
                   className={`nb-card relative aspect-square w-full ${item.bg} rounded-xl overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5`}
                 >
-                  <span className="nb-pill absolute z-10 top-gutter-xs right-gutter-xs bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm tabular-nums">
-                    {item.label}
-                  </span>
                   <SafeImage
                     src={item.img}
                     alt={item.name}
@@ -197,6 +194,12 @@ export function ProductDetailScreen() {
                 <span className="font-label text-label-sm uppercase mt-gutter-xs text-ink">
                   {item.name}
                 </span>
+                <span className="font-body text-body-sm text-ink/80">{item.cat}</span>
+                <div className="mt-auto pt-gutter-xs">
+                  <span className="nb-pill bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm py-0.5 inline-block tabular-nums">
+                    {item.label}
+                  </span>
+                </div>
               </button>
             ))}
           </div>

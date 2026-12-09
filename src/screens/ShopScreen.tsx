@@ -128,9 +128,6 @@ export function ShopScreen() {
                 <div
                   className={`nb-card relative aspect-square w-full ${p.bg} rounded-xl overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5`}
                 >
-                  <span className="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-md py-gutter-xs tabular-nums">
-                    {p.label}
-                  </span>
                   <SafeImage
                     src={p.img}
                     alt={p.name}
@@ -141,7 +138,12 @@ export function ShopScreen() {
                 <h3 className="font-label text-label-md uppercase mt-gutter-sm text-ink">
                   {p.name}
                 </h3>
-                <p className="font-body text-body-sm mt-auto pt-gutter-xs text-ink/80">{p.cat}</p>
+                <p className="font-body text-body-sm text-ink/80">{p.cat}</p>
+                <div className="mt-auto pt-gutter-xs">
+                  <span className="nb-pill bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-md py-0.5 inline-block tabular-nums">
+                    {p.label}
+                  </span>
+                </div>
               </button>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ASSETS } from '../data/catalog';
 import { useApp } from '../context/AppContext';
-import { DoxyFab, MainHeader, SafeImage } from '../components/Chrome';
+import { BottomTabBar, DoxyFab, MainHeader, SafeImage } from '../components/Chrome';
 
 export function OurStoryScreen() {
   const { navigate, showToast } = useApp();
@@ -15,7 +15,7 @@ export function OurStoryScreen() {
   };
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-24">
       <MainHeader
         backLabel="← Home"
         onBack={() => navigate('home')}
@@ -143,7 +143,8 @@ export function OurStoryScreen() {
         </section>
       </main>
 
-      <DoxyFab aboveTabBar={false} />
+      <DoxyFab aboveTabBar />
+      <BottomTabBar />
     </div>
   );
 }

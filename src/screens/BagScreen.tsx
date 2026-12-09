@@ -142,7 +142,7 @@ export function BagScreen() {
                       {item.product.name}
                     </h2>
                     <p className="font-body text-body-sm text-ink tabular-nums">
-                      EU {item.size} · {item.product.label}
+                      EU {item.size} · {item.product.cat}
                     </p>
                     <span className="nb-pill bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm inline-block mt-gutter-xs tabular-nums">
                       {formatINR(item.product.price * item.qty)}
