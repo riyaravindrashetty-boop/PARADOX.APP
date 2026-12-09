@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-pill { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-tab-bar { border-top: 3px solid var(--line); }
+    .nb-tab-active { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-header { border-bottom: 3px solid var(--line); }
+    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: inline-flex; white-space: nowrap; animation: marqueeScroll 22s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen overflow-x-hidden pb-24">
+
+  <!-- Top Announcement Marquee -->
+  <div class="bg-ink text-cream-bg overflow-hidden py-gutter-xs border-b-2 border-ink">
+    <div class="marquee-track">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-lg">BECOME OUR SOLE MATE! ✦ 30% OFF ON YOUR FIRST PURCHASE ✦</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-lg">BECOME OUR SOLE MATE! ✦ 30% OFF ON YOUR FIRST PURCHASE ✦</span>
+    </div>
+  </div>
+
+  <!-- Sticky App Bar -->
+  <header class="nb-header sticky top-0 z-40 bg-light-surface px-page-margin py-gutter-sm flex items-center justify-between">
+    <button type="button" aria-label="Open menu" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-ink cursor-pointer">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a href="../home/Home.html" aria-label="PAIRADOX Home" class="flex items-center justify-center">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgQYTvhB_WyagoEvJVtHbjjNCCHdY7qLPVZOC1vS9THpioSFKayyJg_TQ1bA63cmkj0vymhlnkPpnDcSm31UrleYmRygZ_2fGMHzroRdSWIG7JzQk9eFSVJnwpXLi-gjW7aVvrL13BtPGHDD3jBXgPCYpa7Ae39-1v_yZ1t2B4yKhG_n46u_SfveX4KBjMIoPXbaOgHwMcy35BLqwybNAjdEzMAWMaNpNqx_DDRhOPDwJy2eqSAXV3cqkh" alt="PAIRADOX" class="h-8 w-auto object-contain" data-stitch-original-src="9fc649e14a1dbd28===../../uploads/pairadox-wordmark-261cb8.png">
+    </a>
+    <div class="flex items-center gap-gutter-xs">
+      <button type="button" aria-label="Search" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-ink cursor-pointer">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="../bag/Bag.html" aria-label="Shopping bag, 2 items" class="relative w-10 h-10 inline-flex items-center justify-center">
+        <svg class="w-7 h-7" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M11 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#1D1A2B" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M5 12h22l-1.6 15.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#F47CAB" stroke="#1D1A2B" stroke-width="2.4" stroke-linejoin="round"></path>
+          <path d="M16 17.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FCCB63" stroke="#1D1A2B" stroke-width="1.2" stroke-linejoin="round"></path>
+        </svg>
+        <span class="nb-border-sm absolute -top-0.5 -right-0.5 bg-pink text-ink font-label text-label-sm rounded-full px-1.5 leading-tight">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="px-page-margin pt-gutter-lg pb-section">
+    <!-- Heading -->
+    <div class="mb-gutter-md">
+      <h1 id="shop-heading" class="font-headline text-headline-lg-mobile text-pink bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase">SHOP ALL</h1>
+    </div>
+
+    <!-- Search + Sort -->
+    <div class="flex items-center gap-gutter-sm mb-gutter-md">
+      <input id="search-input" type="search" placeholder="Search shoes" aria-label="Search shoes" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-lg h-11 flex-1 min-w-0 font-body text-body-sm">
+      <select id="sort-select" aria-label="Sort shoes" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md h-11 shrink-0 font-label text-label-sm">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+
+    <!-- Filter Chips -->
+    <div id="filter-row" class="flex gap-gutter-sm overflow-x-auto pb-gutter-sm mb-gutter-lg">
+      <button type="button" data-filter="All" class="nb-pill bg-teal text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">All</button>
+      <button type="button" data-filter="Sneakers" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Sneakers</button>
+      <button type="button" data-filter="Slides" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Slides</button>
+      <button type="button" data-filter="Mules" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Mules</button>
+      <button type="button" data-filter="Flats" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Flats</button>
+      <button type="button" data-filter="Loafers" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Loafers</button>
+      <button type="button" data-filter="Block Heels" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Block Heels</button>
+      <button type="button" data-filter="Under2500" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer">Under ₹2,500 Edit!</button>
+    </div>
+
+    <!-- Mithai 2-Col Grid -->
+    <div id="product-grid" class="grid grid-cols-2 items-stretch gap-gutter-lg mb-section"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden nb-card bg-card-cream text-ink rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md mb-section">
+      <svg class="w-14 h-14" viewBox="0 0 64 64" aria-hidden="true">
+        <g stroke="#1D1A2B" stroke-width="2.5">
+          <circle cx="32" cy="14" r="9" fill="#A9A6EA"></circle>
+          <circle cx="48" cy="23" r="9" fill="#A9A6EA"></circle>
+          <circle cx="48" cy="41" r="9" fill="#A9A6EA"></circle>
+          <circle cx="32" cy="50" r="9" fill="#A9A6EA"></circle>
+          <circle cx="16" cy="41" r="9" fill="#A9A6EA"></circle>
+          <circle cx="16" cy="23" r="9" fill="#A9A6EA"></circle>
+          <circle cx="32" cy="32" r="9" fill="#FCCB63"></circle>
+        </g>
+        <path d="M27 31q2 2 4 0M33 31q2 2 4 0" fill="none" stroke="#1D1A2B" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <p class="font-body text-body-md text-ink">No shoes match yet. Try another filter.</p>
+    </div>
+
+    <!-- Launching February: Classic Florals -->
+    <section class="pt-gutter-md">
+      <h2 class="font-headline text-headline-md text-teal bg-ink rounded-xl px-gutter-lg py-gutter-xs inline-block uppercase mb-gutter-lg">LAUNCHING FEBRUARY: CLASSIC FLORALS</h2>
+      <div class="grid grid-cols-2 items-stretch gap-gutter-lg">
+        <div class="flex flex-col h-full gap-gutter-xs">
+          <div class="nb-card relative aspect-square bg-butter-yellow rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-label text-label-sm uppercase rounded-full px-gutter-sm py-0.5">Feb</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDxcBSRPiwwHuVAcBI95GcKZKSZjiYfvHZ9zLaocvOcqpC-steyZ2RTPNxfjdZGTwf3yPUmf0pKaGiqFIVlfQWi1vdM2Aj8pIiphT0IXMlInF2MbsW7jVLbrwAApcdwMg1bJKZRPLHC04SH26jz3z6eky1EwJCxJzgNJGdDSjTEn2XUK03hNGtLneSFBkQm6r54905APR7Kn7ienhKRzauuyMGvdD_Jecd-_Hy3G9kDs3HxFLCsZvkYU0" alt="Garden Party Sneaker" class="w-full h-full object-cover" data-stitch-original-src="24dd3d7b7964de5b===../../uploads/garden-party-sneaker-f9ef59.jpg">
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-xs">Garden Party Sneaker</h3>
+          <div class="mt-auto pt-gutter-xs">
+            <button type="button" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Notify me</button>
+          </div>
+        </div>
+        <div class="flex flex-col h-full gap-gutter-xs">
+          <div class="nb-card relative aspect-square bg-teal rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-label text-label-sm uppercase rounded-full px-gutter-sm py-0.5">Feb</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrClgKT-OhKPFNdvomXMaEl-V80PA_n83iHOV5QyrTV00h2vaYHuw1GL72dwcqxRYPa7BipDyCUoUvrExjSAy3RIIvOOM8zzxUAPUjBQeer3MzIAy5BETWEFte58XewHLSqJvaXBKAI8VPT22vMnNo1ICwWopuW-G1l8eaXy1X5LhF0A_J9TUccdtQu9DfblUF-T6xt1qCEim3taJIKm63K_An9clqFcHHzTCvQ1mFJ_aUrIxyRx1ZGQiRsO" alt="Daisy Slide" class="w-full h-full object-cover" data-stitch-original-src="39d7eec6e890e8b6===../../uploads/daisy-slide-d37a06.jpg">
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-xs">Daisy Slide</h3>
+          <div class="mt-auto pt-gutter-xs">
+            <button type="button" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Notify me</button>
+          </div>
+        </div>
+        <div class="flex flex-col h-full gap-gutter-xs">
+          <div class="nb-card relative aspect-square bg-lilac rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-label text-label-sm uppercase rounded-full px-gutter-sm py-0.5">Feb</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5tmzQNykizWcCF2y3vRoB27HqpPeF0-jNVui1FNSRfSPyjSUm3x8Nlyf7SK5kz-51HgUkloi7aW1QLibizX280IpqbKUvO6haxwW2649gQYzsTohP4YQ256yB1iUpOY5WEgNUMlHIyn_2xQY-Hts7w_ZtYlRmkQbsXDDB0GOAfRfIax-bXLdCSoFVUucTrfgBGkQDpo1CR5CpHVjg0sJLUHNNUD1UVtB0Jj6gBV_urGCzUdz9RWE0gXox" alt="Petal Block Mule" class="w-full h-full object-cover" data-stitch-original-src="040587b59042d08e===../../uploads/petal-block-mule-6c5930.jpg">
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-xs">Petal Block Mule</h3>
+          <div class="mt-auto pt-gutter-xs">
+            <button type="button" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Notify me</button>
+          </div>
+        </div>
+        <div class="flex flex-col h-full gap-gutter-xs">
+          <div class="nb-card relative aspect-square bg-pink rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-label text-label-sm uppercase rounded-full px-gutter-sm py-0.5">Feb</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAysiYN10z4B-OcXqwzCQJSybm_qNpZfaUpEYkG4WQP8UiXaaLHv4KVjmVFtlx84bhOT0_wolLgzcKb82S0y3_mT_-wcyQMXytgQv6slf_T8AX2zj8CEJIYkJmQE3gsHj_iNRfb6mFh5W49BD6XtKEJY2bR0E23gbdCuMhx5xS9wJORPt34piXDOzAGBkco1e1zqBX3kf7LA--_ufY_k4l7Rq8Cr-cyh790IbfcT31L8wsS8ZTyD_0mHyOt" alt="Paisley Flat" class="w-full h-full object-cover" data-stitch-original-src="b2d7b61057b37d24===../../uploads/paisley-flat-e7279e.jpg">
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-xs">Paisley Flat</h3>
+          <div class="mt-auto pt-gutter-xs">
+            <button type="button" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Notify me</button>
+          </div>
+        </div>
+        <div class="flex flex-col h-full gap-gutter-xs">
+          <div class="nb-card relative aspect-square bg-sky-blue rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-label text-label-sm uppercase rounded-full px-gutter-sm py-0.5">Feb</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSPQ6PRxZWOw-dkNHCyroj7m1Q1SLks5bb8PkfnOAW7s-HjZAXqaR3HzS1IQ14tYdgOAeQ1m5j8kQdcXLnN_RZZ2ewDzI7DSWYEvUlkZ4QwlLjAdQ9n3Rdg-_vD7dVYxO6m_JBW4xu1ivB2u-vawnzCyEMCJH3ic9xoXVLIp0fO9gJhIwhOBXxb1AUfpfh5GFiU7s7yTEhCh2qaAv6yfq98h6B6n7yQ99Rmj69N9KfgYkazveLXPBw8jE" alt="Bloom Loafer" class="w-full h-full object-cover" data-stitch-original-src="5ed2a7cfd785fa14===../../uploads/bloom-loafer-2a0aff.jpg">
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-xs">Bloom Loafer</h3>
+          <div class="mt-auto pt-gutter-xs">
+            <button type="button" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Notify me</button>
+          </div>
+        </div>
+        <div class="flex flex-col h-full gap-gutter-xs">
+          <div class="nb-card relative aspect-square bg-peach rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-label text-label-sm uppercase rounded-full px-gutter-sm py-0.5">Feb</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADHQ8bUGf2Ad6Y1ySTMbx1nge-ve3Vi5URs7KXq6I1khbKXtGqr6quso1U6Acy7u3p5ddCUxyu6Quoq_OlbO6aWb3caeYcP6mgmJPtHmxREKonXE8ZQplSRgR8RU7qqfYwuvNP0bHQc_RA-Q5dIEZlk0TU3W5xFdAi5E7i5LiZIYQIEEzWDJxwzX2B-lGOP1ou48ovgWoUoTuScodPWqKNohmjixlUbmLNFNa03q0CMa4fcXRz-W-Qbmj1" alt="Marigold Slingback" class="w-full h-full object-cover" data-stitch-original-src="d0abc0d5bdae9ced===../../uploads/marigold-slingback-c0a959.jpg">
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-xs">Marigold Slingback</h3>
+          <div class="mt-auto pt-gutter-xs">
+            <button type="button" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Notify me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loyalty & Games (Added from Brand Deck) -->
+    <section class="pt-section flex flex-col gap-gutter-lg">
+      <h2 class="font-headline text-headline-md text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase self-start">CLUB &amp; GAMES</h2>
+
+      <a href="../club/Club.html" class="nb-card bg-card-cream text-ink rounded-xl overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh532v04oyDtQp9AA-nYPVyfoGpCvD2UmJYN0dqX3VN5zZOMRFOXtx4_Gu4CLdR8UtGxkLwKXPYlR4y-h6mRqgqxgsWPF7yRymgpJjh7TcjRb0jLMwvKXxBJz0ZUyn4c530QO8eHMxzmDwvhPNrhNMVjUf-vTjZk0JiUf6F_BPPAP7mO7_jTryFS6497YGYLJKdWZv2Br7y0FLdYqIJczBBCbGdAsgJTpYvYNISQlKUZbsjahrfXx2KfsK" alt="Introducing The Pairadox Club and Earn Pair Points" class="w-full h-auto object-contain bg-card-cream" style="border-bottom: 3px solid var(--line);" data-stitch-original-src="29bfeb1d33a677d9===../../uploads/image-8485cd.png">
+        <div class="bg-lilac p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md uppercase">The Pairadox Club</span>
+          <span class="nb-pill bg-butter-yellow text-ink rounded-full px-gutter-md py-0.5 font-label text-label-sm uppercase shrink-0">Explore →</span>
+        </div>
+      </a>
+
+      <a href="../play/Play.html" class="nb-card bg-card-cream text-ink rounded-xl overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFmcGAv2-4byqDl1K074XHsR9-607H4SzZMHC6iO_elCjVm46tQF0EgCX-TNrYsjlMEBDd9ALNutATA8qoZ7vzb-blv5fUE0Lv6uVjZk8CiyaSNSvICbjpPXrIgeKODDemDjkTkk5b20v_aDWugYRZv_wXDnwonoRvuQZyFeJQOHHzcA8IxaD6qfFa00X5JNg3nYzS4PB6zSkTf0OQuc3dZRjwfUu5I3Jiuf0rkQNTKoV66eN0Gn3K1QUA" alt="Ride and Reward partnership programme" class="w-full h-auto object-contain bg-card-cream" style="border-bottom: 3px solid var(--line);" data-stitch-original-src="1a1b18ec2749c34d===../../uploads/image-79efa1.png">
+        <div class="bg-butter-yellow p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md uppercase">Ride &amp; Reward</span>
+          <span class="nb-pill bg-pink text-ink rounded-full px-gutter-md py-0.5 font-label text-label-sm uppercase shrink-0">Play →</span>
+        </div>
+      </a>
+
+      <a href="../play/Play.html" class="nb-card bg-card-cream text-ink rounded-xl overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtlDWRm_lRkJN1QS1WbQhQ8wyFhcmjpBV-YIWrQRFz19LIWnkNynuJWt91kmJljeWADw1ks8yGzLQ5ovv4JDE0gxh2CdaUHPomQqrzev_EVUCm1y_88ekqtwdanBFwCoK_0xBBBNih_ddC74mMf3fsTJ_xF1jkukGpCItbQLmdG9JAvv-bEiQF3aGwerQiS2bcgEXK_VVZq1y3zrA1dpagDoWSxhhpXge_Ja8df9iEL_D7uH8p5pemtws" alt="Spot the Paradox interactive newsletter game" class="w-full h-auto object-contain bg-card-cream" style="border-bottom: 3px solid var(--line);" data-stitch-original-src="1c7142208c214a31===../../uploads/image-e453aa.png">
+        <div class="bg-pink p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md uppercase">Spot the Paradox</span>
+          <span class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-0.5 font-label text-label-sm uppercase shrink-0">Play →</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <!-- Floating Doxy Button -->
+  <button type="button" aria-label="Ask Doxy" class="nb-btn fixed right-4 bottom-20 z-40 w-14 h-14 bg-pink text-ink rounded-full flex items-center justify-center cursor-pointer">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-9 h-9 object-contain" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+  </button>
+
+  <!-- Bottom Tab Bar (Shop Active) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40">
+    <div role="tablist" aria-label="Primary navigation" class="nb-tab-bar bg-light-surface px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs items-center">
+      <a href="../home/Home.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../shop/Shop.html" role="tab" aria-selected="true" class="nb-tab-active bg-butter-yellow text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="../pair/Pair.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">style</span>
+        <span class="font-label text-label-sm">Pair</span>
+      </a>
+      <a href="../play/Play.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">extension</span>
+        <span class="font-label text-label-sm">Play</span>
+      </a>
+      <a href="../club/Club.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">stars</span>
+        <span class="font-label text-label-sm">Club</span>
+      </a>
+    </div>
+  </nav>
+
+  <script data-stitch-original-script="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg|||f36423cedaab3a99===../../uploads/kaju-katli-slide-b6c39b.jpg|||c6f50b906846c2bc===../../uploads/pista-glass-block-slide-aeb4fc.jpg|||9ceaef6b680f0765===../../uploads/kaju-katli-pointed-mule-005e6d.jpg|||f81ce68764263e69===../../uploads/rose-barfi-ballet-flat-510c8e.jpg|||d300417b9c0d2a72===../../uploads/jalebi-mary-jane-9897ec.jpg|||140e74745527e7dc===../../uploads/powder-blue-block-heel-827164.jpg|||db20fac29562bdae===../../uploads/jalebi-loafer-eda9b8.jpg">
+    const products = [
+      { name: 'Pista Barfi Sneaker', cat: 'Sneakers', price: 3999, label: '₹3,999', bg: 'bg-teal', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0' },
+      { name: 'Kaju Katli Slide', cat: 'Slides', price: 2499, label: '₹2,499', bg: 'bg-butter-yellow', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsLq3PNiW-0iIAOWusf7Zxx-3DO4d-kTE91hQB-9VFRNGgvOW9L08neBfBH-mVNNIqI944CZz6ISkiKoSHSbuLyym4IOtyByOMpLRSd_UMgW1LL3w3Aw_WGk-w_SfAiYdIpwIAl5OebMuuwHiadNs5ofPEmN9jJyqSS7gtcWeTWVEXsJIJQxg_Oz-8SG1aFpDTEKn-vTiapVdr9hkXISDe0YXg_B9F4zN1pSRMyZxl_QrWIIhSEjFt-DAE' },
+      { name: 'Pista Glass-Block Slide', cat: 'Block Heels', price: 3499, label: '₹3,499', bg: 'bg-pink', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAJc6EYiFb7DuDRdt9s_HwvnfNiUbG93QEhg4PCtGNN_fNRus5yBXSRXKR39MbnslFbzxttKQBE3wAC6-bTqdGKBBbYRrWP8IcCIVTnOnc8eyoASXEwsScUz8wRx-CImDd1BUIN4uvdcvizNSgWmpUeIlVPNp1UKnePi38awCIPeeBetk-bL_xreUTh-DI-pSikbNxZRqgidLpFCBWsdNAbFmQ-wo9iKzYbiv6393fpC5p8S6G0sUnbBTlH' },
+      { name: 'Kaju Katli Pointed Mule', cat: 'Mules', price: 2999, label: '₹2,999', bg: 'bg-lilac', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC_1rcyagniwiWEG8dtcx6s_NN_DIsXNz-_1yBWPbWsz8wHk3bd6LZBoujhToTpAVzctqw2W__4MXti619b9JRjXwf0v70vaCVmgrIMkdnnJ_6EBpSxuEVkfKL1P-XzEGQ69teR_cfvB7j4-urz8Nw0R6Cxx-WjGAxuxCyi638zY8EQ0NvwRYGpPSOhDnKgmBWAfoq_rzm0m3TWwFmWBThZyQYs8MiH0-Vy1xVyPMwbNj87k4cL-mMtWvvf' },
+      { name: 'Rose Barfi Ballet Flat', cat: 'Flats', price: 2499, label: '₹2,499', bg: 'bg-peach', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAAXPrTJT0y5knn7M5oOLmnUSUD40RMbiqAm7chrxaPMD8dmnVb1J-waGosJ4Vge53KqJFq351ygFXNSRKcM71aHrkZtYSrDZtUhuFT6zxZQrE9_uyvqj2p2RRhUj9BX51LN3MOUXUlUoocKSJbbx4bb1z_pkGGKWT6QBZGTsNAGI0GSUETJ5bkCyFu-WJ2z8bkcsq506Fv0CEYe7BXIepgU_7Iq0LMCE-rSqJk_RyV_5RfO6bEdOtKKTka' },
+      { name: 'Jalebi Mary Jane', cat: 'Flats', price: 2799, label: '₹2,799', bg: 'bg-sky-blue', img: 'https://lh3.googleusercontent.com/aida/ALJJyrApNcvkHh_U3HNZuXEmU55P5ozJidgWkwhATDCgNcLxUyMbae8viTixLqZ6WA7n6s5FO_AVpSq4Jd0tMdlPr3yVqBOVl-GP1-RnhfuQkA1Q8n9eHK81qA8KN69a-EQ2LVrLER4Zt7z8mYUOZ2TFTp3m4-rfeTKTp4lRLymrTrznDwZ9qb32jL3r0Es8wOO-8-zYAzzsYT7yIEssCVVlTUBZb8FifjxEmap1q782EQr319XTsHeotlsuP5M' },
+      { name: 'Powder Blue Block Heel', cat: 'Block Heels', price: 3799, label: '₹3,799', bg: 'bg-candy-pink', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7llvhBkhUmmEq9hR6Zb-AeBtPrDuVFywRVLco_6tCSB9SFAGtjig3oYPAWlBd6URdtpb_J9CxHbpVlZf-EuxyfN-sdnj1JNgwkIgiTRCUAam5KcrvK6_F66zCcpOBZUjsrONQ48HY2rzu6Oek_oTKWhOoVnlmbiz-XZTJRCPVMPlJ5fOLOsnu-4SYIoZlw9VFu2KRbjFBq_G4qLdphqGRp8invVQzUfyAbLFwrEPRBAcRDXMJEIEwP540' },
+      { name: 'Jalebi Loafer', cat: 'Loafers', price: 2999, label: '₹2,999', bg: 'bg-light-butter', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB5qS1r5p-chis0ZmH-MR7hXPwaUzrfouvLdlMdJvEIcnVxeVwOXA2InDJB3fNGUOErR_U62seRG_19zjDV1FjmFpUdQ8gWrR6xgKb7_fFFRI8S8Fr79HgTYvvCp-JX6dHBaR0P0_KK6AoITFKYJhzNt3Y3BJHFEfgaXAkY55paGY17OVT017fb-5o10ZRK-UaE0B7NRPXBdHpGeGFElvcxq1xqdg_mbKziEqsEqqpfCCsWkGlJSLVAXdU' }
+    ];
+    let activeFilter = 'All';
+    const grid = document.getElementById('product-grid');
+    const empty = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      let list = products.filter(p => {
+        if (activeFilter === 'Under2500') return p.price < 2500;
+        if (activeFilter !== 'All' && p.cat !== activeFilter) return false;
+        return p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+      });
+      if (sortSelect.value === 'low') list.sort((a, b) => a.price - b.price);
+      if (sortSelect.value === 'high') list.sort((a, b) => b.price - a.price);
+
+      grid.innerHTML = list.map(p => `
+        <a href="../product-detail/ProductDetail.html" class="flex flex-col h-full">
+          <div class="nb-card relative aspect-square ${p.bg} rounded-xl overflow-hidden">
+            <span class="nb-pill absolute z-10 top-gutter-sm right-gutter-sm bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-md py-gutter-xs tabular-nums">${p.label}</span>
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+          </div>
+          <h3 class="font-label text-label-md uppercase mt-gutter-sm">${p.name}</h3>
+          <p class="font-body text-body-sm mt-auto pt-gutter-xs">${p.cat}</p>
+        </a>
+      `).join('');
+      empty.classList.toggle('hidden', list.length > 0);
+      grid.classList.toggle('hidden', list.length === 0);
+    }
+
+    document.querySelectorAll('#filter-row button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('#filter-row button').forEach(b => {
+          b.className = b === btn
+            ? 'nb-pill bg-teal text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer'
+            : 'nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase shrink-0 cursor-pointer';
+        });
+        render();
+      });
+    });
+    searchInput.addEventListener('input', render);
+    sortSelect.addEventListener('change', render);
+    render();
+  </script>
+
+
+</body></html>

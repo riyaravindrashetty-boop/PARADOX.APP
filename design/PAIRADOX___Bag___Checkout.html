@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Bag &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-modal { border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--line); border-radius: 24px; }
+    .nb-pill { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen overflow-x-hidden">
+
+  <!-- Full-Height Bag Sheet -->
+  <div class="min-h-screen bg-light-surface p-page-margin flex flex-col gap-gutter-lg" style="border-left: 3px solid var(--line);">
+    <header class="flex items-center justify-between pb-gutter-sm" style="border-bottom: 2.5px solid var(--line);">
+      <h1 class="font-headline text-headline-lg-mobile text-ink uppercase">YOUR BAG</h1>
+      <a href="../shop/Shop.html" aria-label="Close bag" class="nb-btn bg-card-cream text-ink rounded-full w-10 h-10 flex items-center justify-center">
+        <span class="material-symbols-outlined">close</span>
+      </a>
+    </header>
+
+    <!-- Line Items -->
+    <div id="bag-items" class="flex flex-col gap-gutter-md">
+      <!-- Item 1 -->
+      <div class="flex items-center gap-gutter-md pb-gutter-md" style="border-bottom: 2px solid var(--line);">
+        <div class="nb-card relative w-18 h-18 bg-sky-blue rounded-md p-1.5 shrink-0 flex items-center justify-center" style="width: 72px; height: 72px;">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrApNcvkHh_U3HNZuXEmU55P5ozJidgWkwhATDCgNcLxUyMbae8viTixLqZ6WA7n6s5FO_AVpSq4Jd0tMdlPr3yVqBOVl-GP1-RnhfuQkA1Q8n9eHK81qA8KN69a-EQ2LVrLER4Zt7z8mYUOZ2TFTp3m4-rfeTKTp4lRLymrTrznDwZ9qb32jL3r0Es8wOO-8-zYAzzsYT7yIEssCVVlTUBZb8FifjxEmap1q782EQr319XTsHeotlsuP5M" alt="Jalebi Mary Jane" class="w-full h-auto object-contain" data-stitch-original-src="d300417b9c0d2a72===../../uploads/jalebi-mary-jane-9897ec.jpg">
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-label text-label-md uppercase text-ink">Jalebi Mary Jane</h2>
+          <p class="font-body text-body-sm text-ink">EU 38 · ₹2,799</p>
+          <span class="nb-pill bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm inline-block mt-gutter-xs tabular-nums">₹2,799</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="nb-border-sm w-7 h-7 rounded-sm bg-card-cream font-label text-label-md cursor-pointer">−</button>
+          <span class="font-label text-label-md px-1 tabular-nums">1</span>
+          <button type="button" class="nb-border-sm w-7 h-7 rounded-sm bg-card-cream font-label text-label-md cursor-pointer">+</button>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="flex items-center gap-gutter-md pb-gutter-md" style="border-bottom: 2px solid var(--line);">
+        <div class="nb-card relative bg-teal rounded-md p-1.5 shrink-0 flex items-center justify-center" style="width: 72px; height: 72px;">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0" alt="Pista Barfi Sneaker" class="w-full h-auto object-contain" data-stitch-original-src="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg">
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-label text-label-md uppercase text-ink">Pista Barfi Sneaker</h2>
+          <p class="font-body text-body-sm text-ink">EU 39 · ₹3,999</p>
+          <span class="nb-pill bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm inline-block mt-gutter-xs tabular-nums">₹3,999</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="nb-border-sm w-7 h-7 rounded-sm bg-card-cream font-label text-label-md cursor-pointer">−</button>
+          <span class="font-label text-label-md px-1 tabular-nums">1</span>
+          <button type="button" class="nb-border-sm w-7 h-7 rounded-sm bg-card-cream font-label text-label-md cursor-pointer">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doxy Promo Sticker -->
+    <div class="nb-pill bg-butter-yellow text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm self-start">
+      Psst, first order? Try SOLEMATE for 30% off.
+    </div>
+
+    <!-- Promo Row -->
+    <form id="promo-form" class="flex gap-gutter-sm">
+      <input id="promo-input" type="text" placeholder="Promo code" aria-label="Promo code" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs flex-1 font-body text-body-sm">
+      <button type="submit" class="nb-btn bg-card-cream text-ink rounded-full px-gutter-lg py-gutter-xs font-label text-label-md uppercase cursor-pointer">Apply</button>
+    </form>
+
+    <!-- Summary -->
+    <div class="flex flex-col gap-gutter-xs font-body text-body-md">
+      <div class="flex justify-between">
+        <span>Subtotal</span>
+        <span class="tabular-nums">₹6,798</span>
+      </div>
+      <div class="flex justify-between">
+        <span>First purchase (30%)</span>
+        <span class="tabular-nums">−₹2,039</span>
+      </div>
+      <div class="flex justify-between font-title text-title-md pt-gutter-xs" style="border-top: 2px solid var(--line);">
+        <span>Total</span>
+        <span class="tabular-nums">₹4,759</span>
+      </div>
+    </div>
+
+    <!-- Lilac Pair Points Sticker -->
+    <div class="nb-card bg-lilac text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+      <p class="font-label text-label-md uppercase">This order earns 317 Pair Points</p>
+      <div class="w-full h-3 bg-card-cream nb-border-sm rounded-full overflow-hidden">
+        <div class="h-full bg-butter-yellow" style="width: 95%;"></div>
+      </div>
+      <p class="font-body text-body-sm">Spend ₹5,000 in a single order to unlock your Club card</p>
+    </div>
+
+    <!-- Checkout CTA -->
+    <button id="open-checkout-btn" type="button" class="nb-btn w-full bg-pink text-ink rounded-full py-gutter-md font-label text-label-lg uppercase cursor-pointer">
+      Checkout
+    </button>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-overlay" class="fixed inset-0 bg-ink/50 z-50 hidden flex items-center justify-center p-page-margin">
+    <div class="nb-modal bg-light-surface text-ink w-full max-w-sm p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md uppercase">CHECKOUT</h2>
+        <button id="close-checkout-btn" type="button" aria-label="Close checkout" class="nb-border-sm bg-card-cream rounded-full w-8 h-8 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <form id="checkout-form" class="flex flex-col gap-gutter-sm" novalidate>
+        <input id="c-name" type="text" placeholder="Full name" class="nb-border-sm bg-card-cream rounded-md px-gutter-md py-gutter-xs font-body text-body-sm">
+        <input id="c-email" type="email" placeholder="Email" class="nb-border-sm bg-card-cream rounded-md px-gutter-md py-gutter-xs font-body text-body-sm">
+        <input id="c-phone" type="tel" placeholder="Phone" class="nb-border-sm bg-card-cream rounded-md px-gutter-md py-gutter-xs font-body text-body-sm">
+        <textarea id="c-addr" rows="2" placeholder="Address" class="nb-border-sm bg-card-cream rounded-md px-gutter-md py-gutter-xs font-body text-body-sm"></textarea>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <input id="c-city" type="text" placeholder="City" class="nb-border-sm bg-card-cream rounded-md px-gutter-md py-gutter-xs font-body text-body-sm">
+          <input id="c-pin" type="text" placeholder="PIN" class="nb-border-sm bg-card-cream rounded-md px-gutter-md py-gutter-xs font-body text-body-sm">
+        </div>
+        <p class="font-body text-body-sm">Demo checkout: pay on delivery.</p>
+        <button type="submit" class="nb-btn w-full bg-pink text-ink rounded-full py-gutter-sm font-label text-label-lg uppercase cursor-pointer">Place order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="confirm-overlay" class="fixed inset-0 bg-ink/50 z-50 hidden flex items-center justify-center p-page-margin">
+    <div class="nb-modal bg-light-surface text-ink w-full max-w-sm p-gutter-xl text-center relative flex flex-col items-center gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs uppercase">ORDER PLACED!</h2>
+      <p id="confirm-msg" class="font-body text-body-md text-ink">Thank you. Your order PX4K7Q2 is confirmed.</p>
+      <a href="../shop/Shop.html" class="nb-btn bg-butter-yellow text-ink rounded-full px-gutter-xl py-gutter-sm font-label text-label-lg uppercase">Keep shopping</a>
+      <div class="nb-card bg-card-cream rounded-xl p-gutter-sm flex items-center gap-gutter-sm text-left mt-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-8 h-8 object-contain shrink-0" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+        <span class="font-body text-body-sm">Yay, order confirmed! What are you pairing them with?</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-cream-bg font-label text-label-md rounded-full px-gutter-xl py-gutter-sm hidden whitespace-nowrap"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+    document.getElementById('promo-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('promo-input').value.trim().toUpperCase();
+      showToast(val === 'SOLEMATE' ? '30% applied' : 'Code not valid');
+    });
+    const co = document.getElementById('checkout-overlay');
+    const cf = document.getElementById('confirm-overlay');
+    document.getElementById('open-checkout-btn').addEventListener('click', () => co.classList.remove('hidden'));
+    document.getElementById('close-checkout-btn').addEventListener('click', () => co.classList.add('hidden'));
+    document.getElementById('checkout-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const addr = document.getElementById('c-addr').value.trim();
+      const city = document.getElementById('c-city').value.trim();
+      const pin = document.getElementById('c-pin').value.trim();
+      if (!name || !email || !phone || !addr || !city || !pin) {
+        showToast('Please fill every field');
+        return;
+      }
+      co.classList.add('hidden');
+      document.getElementById('confirm-msg').textContent = `Thank you, ${name}. Your order PX4K7Q2 is confirmed.`;
+      cf.classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>

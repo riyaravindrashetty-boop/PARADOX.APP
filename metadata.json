@@ -1,0 +1,6 @@
+{
+  "name": "PAIRADOX",
+  "description": "Handcrafted Indian footwear where opposites meet: Mithai drops, Pair Studio mismatch lab, Play Hub, The Pairadox Club, and Doxy stylist chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

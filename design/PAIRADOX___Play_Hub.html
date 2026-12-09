@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Play Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-pill { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-tab-bar { border-top: 3px solid var(--line); }
+    .nb-tab-active { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-header { border-bottom: 3px solid var(--line); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen overflow-x-hidden pb-24">
+
+  <!-- Sticky App Bar -->
+  <header class="nb-header sticky top-0 z-40 bg-light-surface px-page-margin py-gutter-sm flex items-center justify-between">
+    <button type="button" aria-label="Open menu" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-ink">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a href="../home/Home.html" aria-label="PAIRADOX Home"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDgQYTvhB_WyagoEvJVtHbjjNCCHdY7qLPVZOC1vS9THpioSFKayyJg_TQ1bA63cmkj0vymhlnkPpnDcSm31UrleYmRygZ_2fGMHzroRdSWIG7JzQk9eFSVJnwpXLi-gjW7aVvrL13BtPGHDD3jBXgPCYpa7Ae39-1v_yZ1t2B4yKhG_n46u_SfveX4KBjMIoPXbaOgHwMcy35BLqwybNAjdEzMAWMaNpNqx_DDRhOPDwJy2eqSAXV3cqkh" alt="PAIRADOX" class="h-8 w-auto object-contain" data-stitch-original-src="9fc649e14a1dbd28===../../uploads/pairadox-wordmark-261cb8.png"></a>
+    <a href="../bag/Bag.html" aria-label="Shopping bag, 2 items" class="relative w-10 h-10 inline-flex items-center justify-center">
+      <svg class="w-7 h-7" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M11 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#1D1A2B" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M5 12h22l-1.6 15.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#F47CAB" stroke="#1D1A2B" stroke-width="2.4" stroke-linejoin="round"></path>
+        <path d="M16 17.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FCCB63" stroke="#1D1A2B" stroke-width="1.2" stroke-linejoin="round"></path>
+      </svg>
+      <span class="nb-border-sm absolute -top-0.5 -right-0.5 bg-pink text-ink font-label text-label-sm rounded-full px-1.5 leading-tight">2</span>
+    </a>
+  </header>
+
+  <main class="px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+    <!-- Hub View -->
+    <div id="hub-view" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase">PLAY, GET POINTS</h1>
+        <span class="nb-pill bg-pink text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-md tabular-nums">412 Pair Points</span>
+      </div>
+
+      <!-- Card 1: Spot the Paradox (Yellow) -->
+      <article class="nb-card bg-butter-yellow text-ink rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md uppercase">Spot the Paradox</h2>
+          <span class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-0.5 font-label text-label-sm uppercase">New this month</span>
+        </div>
+        <p class="font-body text-body-sm text-ink">
+          A new game every month. Find the hidden differences between two sneakers and win bonus Pair Points.
+        </p>
+        <button id="open-spot-btn" type="button" class="nb-btn bg-card-cream text-ink rounded-full px-gutter-xl py-gutter-xs font-label text-label-md uppercase self-start cursor-pointer">Play</button>
+      </article>
+
+      <!-- Card 2: Find the ? (Pink) -->
+      <article class="nb-card bg-pink text-ink rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md uppercase">Find the ?</h2>
+        <p class="font-body text-body-sm text-ink">
+          A hidden question mark lives in posts, boxes and cards. Spot it, tag us, collect 5 Pair Points.
+        </p>
+        <div class="flex items-center gap-gutter-sm my-gutter-xs">
+          <span class="nb-pill bg-butter-yellow text-ink rounded-full w-8 h-8 flex items-center justify-center font-headline text-headline-md">?</span>
+          <span class="nb-pill bg-butter-yellow text-ink rounded-full w-8 h-8 flex items-center justify-center font-headline text-headline-md">?</span>
+          <span class="nb-pill bg-butter-yellow text-ink rounded-full w-8 h-8 flex items-center justify-center font-headline text-headline-md">?</span>
+          <span class="nb-border-sm bg-card-cream text-ink rounded-full w-8 h-8 flex items-center justify-center font-label text-label-sm">·</span>
+          <span class="nb-border-sm bg-card-cream text-ink rounded-full w-8 h-8 flex items-center justify-center font-label text-label-sm">·</span>
+        </div>
+        <span class="font-label text-label-md uppercase tabular-nums">3 found · 15 points</span>
+      </article>
+
+      <!-- Card 3: Ride & Reward (Teal) -->
+      <article class="nb-card bg-teal text-ink rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md uppercase">Ride &amp; Reward</h2>
+        <p class="font-body text-body-sm text-ink">
+          Finished a ride near us? Break the bricks to find our store and win a coupon.
+        </p>
+        <button id="open-ride-btn" type="button" class="nb-btn bg-butter-yellow text-ink rounded-full px-gutter-xl py-gutter-xs font-label text-label-md uppercase self-start cursor-pointer">Play brick breaker</button>
+      </article>
+    </div>
+
+    <!-- Frame A: Spot the Paradox -->
+    <div id="spot-view" class="hidden flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <button type="button" data-back-hub class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">← Games</button>
+        <span class="nb-pill bg-pink text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase">2 of 5 found</span>
+      </div>
+      <div class="nb-card bg-card-cream rounded-xl p-gutter-md relative flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0" alt="Sneaker A" class="w-40 h-auto object-contain" data-stitch-original-src="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg">
+        <span class="nb-border-sm border-pink rounded-full w-8 h-8 absolute top-6 left-16 bg-pink/30"></span>
+      </div>
+      <div class="nb-card bg-card-cream rounded-xl p-gutter-md relative flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0" alt="Sneaker B" class="w-40 h-auto object-contain" data-stitch-original-src="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg">
+        <span class="nb-border-sm border-pink rounded-full w-8 h-8 absolute bottom-6 right-16 bg-pink/30"></span>
+      </div>
+      <div class="flex items-center justify-between">
+        <button type="button" class="nb-pill bg-lilac text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Need a hint?</button>
+        <span class="nb-pill bg-butter-yellow text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase">Nailed it! +bonus Pair Points</span>
+      </div>
+    </div>
+
+    <!-- Frame B: Ride & Reward Brick Breaker -->
+    <div id="ride-view" class="hidden flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <button type="button" data-back-hub class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase cursor-pointer">← Games</button>
+      </div>
+      <div class="nb-card bg-butter-yellow text-ink rounded-md p-gutter-sm text-center font-label text-label-sm uppercase">
+        You are 200 metres away from Pairadox! Play and find us.
+      </div>
+      <div class="nb-card bg-card-cream rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="grid grid-cols-5 gap-1.5">
+          <span class="nb-border-sm bg-pink h-5 rounded-sm"></span>
+          <span class="nb-border-sm bg-teal h-5 rounded-sm text-center font-label text-label-sm leading-4">?</span>
+          <span class="nb-border-sm bg-butter-yellow h-5 rounded-sm"></span>
+          <span class="nb-border-sm bg-peach h-5 rounded-sm"></span>
+          <span class="nb-border-sm bg-pink h-5 rounded-sm"></span>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5">
+          <span class="nb-border-sm bg-teal h-5 rounded-sm"></span>
+          <span class="nb-border-sm bg-butter-yellow h-5 rounded-sm"></span>
+          <span class="nb-border-sm bg-peach h-5 rounded-sm text-center font-label text-label-sm leading-4">?</span>
+          <span class="nb-border-sm bg-pink h-5 rounded-sm"></span>
+          <span class="nb-border-sm bg-teal h-5 rounded-sm"></span>
+        </div>
+        <div class="h-24 flex flex-col items-center justify-end gap-gutter-sm">
+          <span class="w-4 h-4 rounded-full bg-ink"></span>
+          <span class="w-20 h-3 rounded-full bg-ink"></span>
+        </div>
+      </div>
+      <div class="bg-butter-yellow text-ink rounded-md p-gutter-md text-center" style="border: 3px dashed #1D1A2B;">
+        <p class="font-label text-label-sm uppercase">You found us! Show this coupon at billing</p>
+        <p class="font-headline text-headline-md uppercase mt-gutter-xs">RIDE200</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Doxy Button -->
+  <button type="button" aria-label="Ask Doxy" class="nb-btn fixed right-4 bottom-20 z-40 w-14 h-14 bg-pink text-ink rounded-full flex items-center justify-center cursor-pointer">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-9 h-9 object-contain" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+  </button>
+
+  <!-- Bottom Tab Bar (Play Active) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40">
+    <div role="tablist" aria-label="Primary navigation" class="nb-tab-bar bg-light-surface px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs items-center">
+      <a href="../home/Home.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../shop/Shop.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="../pair/Pair.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">style</span>
+        <span class="font-label text-label-sm">Pair</span>
+      </a>
+      <a href="../play/Play.html" role="tab" aria-selected="true" class="nb-tab-active bg-butter-yellow text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">extension</span>
+        <span class="font-label text-label-sm">Play</span>
+      </a>
+      <a href="../club/Club.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">stars</span>
+        <span class="font-label text-label-sm">Club</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const hub = document.getElementById('hub-view');
+    const spot = document.getElementById('spot-view');
+    const ride = document.getElementById('ride-view');
+    document.getElementById('open-spot-btn').addEventListener('click', () => { hub.classList.add('hidden'); spot.classList.remove('hidden'); });
+    document.getElementById('open-ride-btn').addEventListener('click', () => { hub.classList.add('hidden'); ride.classList.remove('hidden'); });
+    document.querySelectorAll('[data-back-hub]').forEach(b => b.addEventListener('click', () => {
+      spot.classList.add('hidden'); ride.classList.add('hidden'); hub.classList.remove('hidden');
+    }));
+  </script>
+
+
+</body></html>

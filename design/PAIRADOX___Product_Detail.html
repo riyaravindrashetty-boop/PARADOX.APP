@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Jalebi Mary Jane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-hero-arch { border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--line); border-radius: 999px 999px 28px 28px; }
+    .nb-pill { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-header { border-bottom: 3px solid var(--line); }
+    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: inline-flex; white-space: nowrap; animation: marqueeScroll 22s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen overflow-x-hidden pb-16">
+
+  <!-- Top Announcement Marquee -->
+  <div class="bg-ink text-cream-bg overflow-hidden py-gutter-xs border-b-2 border-ink">
+    <div class="marquee-track">
+      <span class="font-label text-label-sm uppercase px-gutter-lg">BECOME OUR SOLE MATE! ✦ 30% OFF ON YOUR FIRST PURCHASE ✦</span>
+      <span class="font-label text-label-sm uppercase px-gutter-lg">BECOME OUR SOLE MATE! ✦ 30% OFF ON YOUR FIRST PURCHASE ✦</span>
+    </div>
+  </div>
+
+  <!-- Contextual Back Bar -->
+  <header class="nb-header sticky top-0 z-40 bg-light-surface px-page-margin py-gutter-sm flex items-center justify-between">
+    <a href="../shop/Shop.html" class="font-label text-label-md text-ink inline-flex items-center gap-gutter-xs">
+      ← Shop / Flats
+    </a>
+    <a href="../bag/Bag.html" aria-label="Shopping bag, 2 items" class="relative w-10 h-10 inline-flex items-center justify-center">
+      <svg class="w-7 h-7" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M11 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#1D1A2B" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M5 12h22l-1.6 15.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#F47CAB" stroke="#1D1A2B" stroke-width="2.4" stroke-linejoin="round"></path>
+        <path d="M16 17.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FCCB63" stroke="#1D1A2B" stroke-width="1.2" stroke-linejoin="round"></path>
+      </svg>
+      <span class="nb-border-sm absolute -top-0.5 -right-0.5 bg-pink text-ink font-label text-label-sm rounded-full px-1.5 leading-tight">2</span>
+    </a>
+  </header>
+
+  <main class="px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+    <!-- Arch-Framed Product Image -->
+    <div class="flex flex-col items-center gap-gutter-sm">
+      <div class="nb-hero-arch bg-sky-blue w-full aspect-square flex items-center justify-center p-gutter-lg overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrApNcvkHh_U3HNZuXEmU55P5ozJidgWkwhATDCgNcLxUyMbae8viTixLqZ6WA7n6s5FO_AVpSq4Jd0tMdlPr3yVqBOVl-GP1-RnhfuQkA1Q8n9eHK81qA8KN69a-EQ2LVrLER4Zt7z8mYUOZ2TFTp3m4-rfeTKTp4lRLymrTrznDwZ9qb32jL3r0Es8wOO-8-zYAzzsYT7yIEssCVVlTUBZb8FifjxEmap1q782EQr319XTsHeotlsuP5M" alt="Jalebi Mary Jane" class="w-10/12 h-auto object-contain scale-105 drop-shadow-[5px_6px_0_#1D1A2B]" data-stitch-original-src="d300417b9c0d2a72===../../uploads/jalebi-mary-jane-9897ec.jpg">
+      </div>
+      <div class="flex gap-gutter-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-card-cream nb-border-sm"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-card-cream nb-border-sm"></span>
+      </div>
+    </div>
+
+    <!-- Title + Price + Description -->
+    <div class="flex flex-col gap-gutter-sm">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <h1 class="font-display text-display-lg-mobile text-ink uppercase">Jalebi Mary Jane</h1>
+        <span class="nb-pill bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-lg py-gutter-xs shrink-0 tabular-nums">₹2,799</span>
+      </div>
+      <p class="font-body text-body-md text-ink">
+        Hand-embroidered by Indian artisans with mirror work and playful colour. Cushioned footbed, lightweight feel, built for everyday movement.
+      </p>
+    </div>
+
+    <!-- Size Selector -->
+    <div>
+      <p class="font-label text-label-md text-ink uppercase mb-gutter-sm">Size (EU)</p>
+      <div id="size-row" class="flex flex-wrap gap-gutter-sm">
+        <button type="button" data-size="36" class="nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer">36</button>
+        <button type="button" data-size="37" class="nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer">37</button>
+        <button type="button" data-size="38" class="nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer">38</button>
+        <button type="button" data-size="39" class="nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer">39</button>
+        <button type="button" data-size="40" class="nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer">40</button>
+        <button type="button" data-size="41" class="nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer">41</button>
+      </div>
+    </div>
+
+    <!-- Add to Bag CTA -->
+    <button id="add-bag-btn" type="button" class="nb-btn w-full bg-pink text-ink rounded-full py-gutter-md font-label text-label-lg uppercase cursor-pointer">
+      Add to bag
+    </button>
+
+    <!-- Accordions -->
+    <div class="flex flex-col">
+      <details open class="py-gutter-md" style="border-top: 2.5px solid var(--line);">
+        <summary class="font-label text-label-lg uppercase cursor-pointer">Comfort</summary>
+        <p class="font-body text-body-sm text-ink mt-gutter-xs">Cushioned footbeds, lightweight feel, everyday wearability.</p>
+      </details>
+      <details class="py-gutter-md" style="border-top: 2.5px solid var(--line);">
+        <summary class="font-label text-label-lg uppercase cursor-pointer">Quality</summary>
+        <p class="font-body text-body-sm text-ink mt-gutter-xs">Carefully selected materials, neat stitching, durable construction.</p>
+      </details>
+      <details class="py-gutter-md" style="border-top: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line);">
+        <summary class="font-label text-label-lg uppercase cursor-pointer">Design</summary>
+        <p class="font-body text-body-sm text-ink mt-gutter-xs">Unexpected combinations, playful colours, contemporary Indian craft.</p>
+      </details>
+    </div>
+
+    <!-- Ask Doxy Chip -->
+    <button type="button" class="nb-pill bg-lilac text-ink rounded-full px-gutter-lg py-gutter-sm font-label text-label-sm self-start cursor-pointer">
+      Not sure what to wear it with? Ask Doxy
+    </button>
+
+    <!-- PAIR IT WITH -->
+    <section class="pt-gutter-sm">
+      <h2 class="font-headline text-headline-md text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase mb-gutter-md">PAIR IT WITH</h2>
+      <div class="flex gap-gutter-md overflow-x-auto pb-gutter-sm">
+        <a href="#pista" class="shrink-0 w-36 flex flex-col">
+          <div class="nb-card relative aspect-square bg-teal rounded-xl overflow-hidden flex items-center justify-center p-gutter-xs">
+            <span class="nb-pill absolute z-10 top-gutter-xs right-gutter-xs bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm">₹3,999</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0" alt="Pista Barfi Sneaker" class="w-11/12 h-auto object-contain" data-stitch-original-src="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg">
+          </div>
+          <span class="font-label text-label-sm uppercase mt-gutter-xs">Pista Barfi Sneaker</span>
+        </a>
+        <a href="#kaju-slide" class="shrink-0 w-36 flex flex-col">
+          <div class="nb-card relative aspect-square bg-butter-yellow rounded-xl overflow-hidden flex items-center justify-center p-gutter-xs">
+            <span class="nb-pill absolute z-10 top-gutter-xs right-gutter-xs bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm">₹2,499</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsLq3PNiW-0iIAOWusf7Zxx-3DO4d-kTE91hQB-9VFRNGgvOW9L08neBfBH-mVNNIqI944CZz6ISkiKoSHSbuLyym4IOtyByOMpLRSd_UMgW1LL3w3Aw_WGk-w_SfAiYdIpwIAl5OebMuuwHiadNs5ofPEmN9jJyqSS7gtcWeTWVEXsJIJQxg_Oz-8SG1aFpDTEKn-vTiapVdr9hkXISDe0YXg_B9F4zN1pSRMyZxl_QrWIIhSEjFt-DAE" alt="Kaju Katli Slide" class="w-11/12 h-auto object-contain" data-stitch-original-src="f36423cedaab3a99===../../uploads/kaju-katli-slide-b6c39b.jpg">
+          </div>
+          <span class="font-label text-label-sm uppercase mt-gutter-xs">Kaju Katli Slide</span>
+        </a>
+        <a href="#mule" class="shrink-0 w-36 flex flex-col">
+          <div class="nb-card relative aspect-square bg-lilac rounded-xl overflow-hidden flex items-center justify-center p-gutter-xs">
+            <span class="nb-pill absolute z-10 top-gutter-xs right-gutter-xs bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm">₹2,999</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_1rcyagniwiWEG8dtcx6s_NN_DIsXNz-_1yBWPbWsz8wHk3bd6LZBoujhToTpAVzctqw2W__4MXti619b9JRjXwf0v70vaCVmgrIMkdnnJ_6EBpSxuEVkfKL1P-XzEGQ69teR_cfvB7j4-urz8Nw0R6Cxx-WjGAxuxCyi638zY8EQ0NvwRYGpPSOhDnKgmBWAfoq_rzm0m3TWwFmWBThZyQYs8MiH0-Vy1xVyPMwbNj87k4cL-mMtWvvf" alt="Kaju Katli Pointed Mule" class="w-11/12 h-auto object-contain" data-stitch-original-src="9ceaef6b680f0765===../../uploads/kaju-katli-pointed-mule-005e6d.jpg">
+          </div>
+          <span class="font-label text-label-sm uppercase mt-gutter-xs">Kaju Katli Pointed Mule</span>
+        </a>
+        <a href="#loafer" class="shrink-0 w-36 flex flex-col">
+          <div class="nb-card relative aspect-square bg-light-butter rounded-xl overflow-hidden flex items-center justify-center p-gutter-xs">
+            <span class="nb-pill absolute z-10 top-gutter-xs right-gutter-xs bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm">₹2,999</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5qS1r5p-chis0ZmH-MR7hXPwaUzrfouvLdlMdJvEIcnVxeVwOXA2InDJB3fNGUOErR_U62seRG_19zjDV1FjmFpUdQ8gWrR6xgKb7_fFFRI8S8Fr79HgTYvvCp-JX6dHBaR0P0_KK6AoITFKYJhzNt3Y3BJHFEfgaXAkY55paGY17OVT017fb-5o10ZRK-UaE0B7NRPXBdHpGeGFElvcxq1xqdg_mbKziEqsEqqpfCCsWkGlJSLVAXdU" alt="Jalebi Loafer" class="w-11/12 h-auto object-contain" data-stitch-original-src="db20fac29562bdae===../../uploads/jalebi-loafer-eda9b8.jpg">
+          </div>
+          <span class="font-label text-label-sm uppercase mt-gutter-xs">Jalebi Loafer</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Doxy Button -->
+  <button type="button" aria-label="Ask Doxy" class="nb-btn fixed right-4 bottom-6 z-40 w-14 h-14 bg-pink text-ink rounded-full flex items-center justify-center cursor-pointer">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-9 h-9 object-contain" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" role="status" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-ink text-cream-bg font-label text-label-md rounded-full px-gutter-xl py-gutter-sm hidden whitespace-nowrap">
+    Pick a size first
+  </div>
+
+  <script>
+    let selectedSize = null;
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+    document.querySelectorAll('#size-row button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSize = btn.dataset.size;
+        document.querySelectorAll('#size-row button').forEach(b => {
+          b.className = b === btn
+            ? 'nb-pill w-12 h-12 rounded-full bg-pink text-ink font-label text-label-md cursor-pointer'
+            : 'nb-border-sm w-12 h-12 rounded-full bg-card-cream text-ink font-label text-label-md cursor-pointer';
+        });
+      });
+    });
+    document.getElementById('add-bag-btn').addEventListener('click', () => {
+      if (!selectedSize) showToast('Pick a size first');
+      else showToast(`Added Jalebi Mary Jane (EU ${selectedSize}) to bag`);
+    });
+  </script>
+
+
+</body></html>

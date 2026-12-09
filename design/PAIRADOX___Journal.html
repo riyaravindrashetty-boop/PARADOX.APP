@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Journal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-header { border-bottom: 3px solid var(--line); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen overflow-x-hidden pb-16">
+
+  <!-- Sticky App Bar -->
+  <header class="nb-header sticky top-0 z-40 bg-light-surface px-page-margin py-gutter-sm flex items-center justify-between">
+    <a href="../home/Home.html" class="font-label text-label-md text-ink">← Home</a>
+    <a href="../home/Home.html"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDgQYTvhB_WyagoEvJVtHbjjNCCHdY7qLPVZOC1vS9THpioSFKayyJg_TQ1bA63cmkj0vymhlnkPpnDcSm31UrleYmRygZ_2fGMHzroRdSWIG7JzQk9eFSVJnwpXLi-gjW7aVvrL13BtPGHDD3jBXgPCYpa7Ae39-1v_yZ1t2B4yKhG_n46u_SfveX4KBjMIoPXbaOgHwMcy35BLqwybNAjdEzMAWMaNpNqx_DDRhOPDwJy2eqSAXV3cqkh" alt="PAIRADOX" class="h-8 w-auto object-contain" data-stitch-original-src="9fc649e14a1dbd28===../../uploads/pairadox-wordmark-261cb8.png"></a>
+    <a href="../bag/Bag.html" aria-label="Shopping bag, 2 items" class="relative w-10 h-10 inline-flex items-center justify-center">
+      <svg class="w-7 h-7" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M11 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#1D1A2B" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M5 12h22l-1.6 15.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#F47CAB" stroke="#1D1A2B" stroke-width="2.4" stroke-linejoin="round"></path>
+        <path d="M16 17.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FCCB63" stroke="#1D1A2B" stroke-width="1.2" stroke-linejoin="round"></path>
+      </svg>
+      <span class="nb-border-sm absolute -top-0.5 -right-0.5 bg-pink text-ink font-label text-label-sm rounded-full px-1.5 leading-tight">2</span>
+    </a>
+  </header>
+
+  <main class="px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+    <div>
+      <h1 class="font-headline text-headline-lg-mobile text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase">THE JOURNAL</h1>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xl">
+      <!-- Story 1 -->
+      <a href="../journal-article/JournalArticle.html" class="nb-card rounded-xl overflow-hidden bg-card-cream text-ink flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPw-kMRlmnw4F7LXN2V1_nP_4rD07nme7xWBDAiLEPbTJrCTR76BYzMe_2KxqPrfSnTyYgI5zejX0IDIObvZ12ziCsQQVfIM2fEJk84DK2Whj3FWPP0mR3hjK9RlbI5t7mHrpmMhOWW4P8ZyRE8wSnYSoos3lVgvSA4vWHfgX-Jj37CR-iszAOXMHBbiOPL8i5r_7s20CWbRv_cmSDz7Geias-2G-Xwg2CwbWw1g" alt="Why we put mithai on a shoe" class="w-full h-52 object-cover" style="border-bottom: 3px solid var(--line);" data-stitch-original-src="35978b770712204f===../../images/pk1.jpg">
+        <div class="bg-butter-yellow p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase">Story</span>
+          <h2 class="font-headline text-headline-md uppercase">Why we put mithai on a shoe</h2>
+          <span class="font-label text-label-md uppercase mt-gutter-xs">Read story →</span>
+        </div>
+      </a>
+
+      <!-- Story 2 -->
+      <a href="../journal-article/JournalArticle.html" class="nb-card rounded-xl overflow-hidden bg-card-cream text-ink flex flex-col">
+        <div class="w-full h-52 bg-teal flex items-center justify-center p-gutter-lg" style="border-bottom: 3px solid var(--line);">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrApTnQGDzo5ojieIUdeayMrUZfRbrYSWevUkTIMZ5u9f0qEdKlLUbpWmvp6pBFyimvJB541bHfM0HFAHpxikO5b0sR--E4kOnCXdz-repy_QKKlxWX4h6AHdx-ITpqjV32qMHOPJwQXEjWOaBvwbA3AXF_ICKsgB3sko9x3km14Ki_oq7eBMKtndYheBcQkK9gRcp0iuAshVlqLJdvl7_Ojrkivj64lwHEXLza41nY" alt="Decoding the P, the infinity and the question mark" class="h-32 w-auto object-contain" data-stitch-original-src="54cfddd82ff9cebe===../../images/p-ink.png">
+        </div>
+        <div class="bg-teal p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase">Brand</span>
+          <h2 class="font-headline text-headline-md uppercase">Decoding the P, the ∞ and the ?</h2>
+          <span class="font-label text-label-md uppercase mt-gutter-xs">Read story →</span>
+        </div>
+      </a>
+
+      <!-- Story 3 -->
+      <a href="../journal-article/JournalArticle.html" class="nb-card rounded-xl overflow-hidden bg-card-cream text-ink flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCntJfh3rdnrRlJUYJvP2g5DdBuyPG7oUFhCSi50x_T_l-Wy81DabB_GoOV0PFxFSMZ3sB1SceO5v4vdni5UUJOK7S1U5RSaHTK3e3QocztKgPc2crsUHu1lN62usEGBts60gVM_MmmblvUn8U1Dc1cMkNI1EH4dD9mEXGJKFYn_n0Q1mJ4i0CdDVPvWyaNzLMSSRUHCb0WU0iS3RigwGcQfZ5WRCdlDeyVlXtRUvA" alt="Craft, but make it everyday" class="w-full h-52 object-cover" style="border-bottom: 3px solid var(--line);" data-stitch-original-src="824a69bc885b62eb===../../images/line.jpg">
+        <div class="bg-pink p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase">Craft</span>
+          <h2 class="font-headline text-headline-md uppercase">Craft, but make it everyday</h2>
+          <span class="font-label text-label-md uppercase mt-gutter-xs">Read story →</span>
+        </div>
+      </a>
+
+      <!-- Story 4 -->
+      <a href="../journal-article/JournalArticle.html" class="nb-card rounded-xl overflow-hidden bg-card-cream text-ink flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBd589DCJNm3jvn9Vol0poMd0MwYUPqjxD_kI9qtDk3HPiEzOvcf1RloHNfgyjGHL6d566sBjvxqZauyGxAl-0VSo7YyxPFnxLDTAGPWnF84QSa1V8jw_-ryU6cQ5tnAB8UoWeQvtRiR5lbaeY1PbCy9KWUxP5W9MuyAIBw95ac9LyBdCKnVF7fmCaEAmf5HPAjePv2DzY4xJnjYemT9oruqb9nVEDGWUId-szG" alt="How to pair the unpairable" class="w-full h-52 object-cover" style="border-bottom: 3px solid var(--line);" data-stitch-original-src="cd2c95548a212f4e===../../images/pk2.jpg">
+        <div class="bg-lilac p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase">Style</span>
+          <h2 class="font-headline text-headline-md uppercase">How to pair the unpairable</h2>
+          <span class="font-label text-label-md uppercase mt-gutter-xs">Read story →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Floating Doxy Button -->
+  <button type="button" aria-label="Ask Doxy" class="nb-btn fixed right-4 bottom-6 z-40 w-14 h-14 bg-pink text-ink rounded-full flex items-center justify-center cursor-pointer">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-9 h-9 object-contain" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+  </button>
+
+
+</body></html>

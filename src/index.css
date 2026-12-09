@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-bg: #F7F0DC;
+  --color-card-cream: #FFFAF0;
+  --color-ink: #1D1A2B;
+  --color-teal: #7FB3AE;
+  --color-butter-yellow: #FCCB63;
+  --color-pink: #F47CAB;
+  --color-plum-outline: #8B2A5B;
+  --color-lilac: #A9A6EA;
+  --color-sky-blue: #7CC6F2;
+  --color-peach: #FBB99A;
+  --color-candy-pink: #F6A8CB;
+  --color-light-butter: #F4F27A;
+  --color-light-primary: #FCCB63;
+  --color-light-on-primary: #1D1A2B;
+  --color-light-secondary: #7FB3AE;
+  --color-light-on-secondary: #1D1A2B;
+  --color-light-tertiary: #F47CAB;
+  --color-light-on-tertiary: #1D1A2B;
+  --color-light-surface: #F7F0DC;
+  --color-light-on-surface: #1D1A2B;
+  --color-light-surface-container: #FFFAF0;
+  --color-light-on-surface-variant: #1D1A2B;
+  --color-light-outline: #1D1A2B;
+
+  --font-display: "Bagel Fat One", sans-serif;
+  --font-headline: "Bagel Fat One", sans-serif;
+  --font-title: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-price: "Bagel Fat One", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+}
+
+:root {
+  --line: #1D1A2B;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Type scale matching Stitch design tokens */
+.text-display-lg { font-size: 44px; line-height: 46px; letter-spacing: 0.4px; font-weight: 400; }
+.text-display-lg-mobile { font-size: 32px; line-height: 34px; letter-spacing: 0.3px; font-weight: 400; }
+.text-headline-lg { font-size: 36px; line-height: 38px; letter-spacing: 0.3px; font-weight: 400; }
+.text-headline-lg-mobile { font-size: 28px; line-height: 30px; letter-spacing: 0.25px; font-weight: 400; }
+.text-headline-md { font-size: 22px; line-height: 24px; letter-spacing: 0.2px; font-weight: 400; }
+.text-title-md { font-size: 16px; line-height: 22px; letter-spacing: 0px; font-weight: 700; }
+.text-body-md { font-size: 15px; line-height: 22px; letter-spacing: 0px; font-weight: 400; }
+.text-body-sm { font-size: 13px; line-height: 18px; letter-spacing: 0px; font-weight: 400; }
+.text-label-lg { font-size: 14px; line-height: 18px; letter-spacing: 0.4px; font-weight: 700; }
+.text-label-md { font-size: 13px; line-height: 16px; letter-spacing: 0.8px; font-weight: 700; }
+.text-label-sm { font-size: 12px; line-height: 14px; letter-spacing: 1.2px; font-weight: 700; }
+.text-price-pill { font-size: 16px; line-height: 20px; letter-spacing: 0.2px; font-weight: 400; }
+
+/* Neo-brutalist sticker system */
+.nb-border-sm { border: 2.5px solid var(--line); }
+.nb-btn {
+  border: 2.5px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.nb-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--line);
+}
+.nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+.nb-modal { border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--line); border-radius: 24px; }
+.nb-pill {
+  border: 2.5px solid var(--line);
+  box-shadow: 2px 2px 0 var(--line);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.nb-pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+.nb-hero-arch {
+  border: 3px solid var(--line);
+  box-shadow: 8px 8px 0 var(--line);
+  border-radius: 999px 999px 28px 28px;
+}
+.nb-cover {
+  border: 3px solid var(--line);
+  box-shadow: 6px 6px 0 var(--line);
+  border-radius: 20px;
+}
+.nb-tab-bar { border-top: 3px solid var(--line); }
+.nb-tab-active { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+.nb-header { border-bottom: 3px solid var(--line); }
+.member-card {
+  border: 3px solid var(--line);
+  box-shadow: 6px 6px 0 var(--line);
+  border-radius: 20px;
+}
+.arch-top { border-radius: 999px 999px 24px 24px; }
+.arch-bottom { border-radius: 24px 24px 999px 999px; }
+
+.scallop-lilac { position: relative; }
+.scallop-lilac::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -15px;
+  height: 16px;
+  pointer-events: none;
+  background: radial-gradient(circle at 16px 0, #A9A6EA 15px, transparent 16px) 0 0 / 32px 16px repeat-x;
+}
+
+.doxy-dots {
+  background-color: #F7F0DC;
+  background-image: radial-gradient(rgba(127, 179, 174, 0.18) 2px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+.bubble-doxy {
+  border: 2.5px solid #1D1A2B;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 3px 3px 0 #1D1A2B;
+}
+.bubble-user {
+  border: 2.5px solid #1D1A2B;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: 3px 3px 0 #1D1A2B;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeScroll 22s linear infinite;
+}
+
+@keyframes flowerSpin {
+  to { transform: rotate(360deg); }
+}
+.flower-spin {
+  animation: flowerSpin 14s linear infinite;
+}
+
+@keyframes shoeBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.shoe-bob {
+  animation: shoeBob 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .flower-spin, .shoe-bob {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbar for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

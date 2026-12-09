@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Pair Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-pill { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-tab-bar { border-top: 3px solid var(--line); }
+    .nb-tab-active { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-header { border-bottom: 3px solid var(--line); }
+    .arch-top { border-radius: 999px 999px 24px 24px; }
+    .arch-bottom { border-radius: 24px 24px 999px 999px; }
+    @keyframes flowerSpin { to { transform: rotate(360deg); } }
+    .flower-spin { animation: flowerSpin 14s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .flower-spin { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen overflow-x-hidden pb-24">
+
+  <!-- Sticky App Bar -->
+  <header class="nb-header sticky top-0 z-40 bg-light-surface px-page-margin py-gutter-sm flex items-center justify-between">
+    <button type="button" aria-label="Open menu" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-ink">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a href="../home/Home.html" aria-label="PAIRADOX Home"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDgQYTvhB_WyagoEvJVtHbjjNCCHdY7qLPVZOC1vS9THpioSFKayyJg_TQ1bA63cmkj0vymhlnkPpnDcSm31UrleYmRygZ_2fGMHzroRdSWIG7JzQk9eFSVJnwpXLi-gjW7aVvrL13BtPGHDD3jBXgPCYpa7Ae39-1v_yZ1t2B4yKhG_n46u_SfveX4KBjMIoPXbaOgHwMcy35BLqwybNAjdEzMAWMaNpNqx_DDRhOPDwJy2eqSAXV3cqkh" alt="PAIRADOX" class="h-8 w-auto object-contain" data-stitch-original-src="9fc649e14a1dbd28===../../uploads/pairadox-wordmark-261cb8.png"></a>
+    <a href="../bag/Bag.html" aria-label="Shopping bag, 2 items" class="relative w-10 h-10 inline-flex items-center justify-center">
+      <svg class="w-7 h-7" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M11 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#1D1A2B" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M5 12h22l-1.6 15.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#F47CAB" stroke="#1D1A2B" stroke-width="2.4" stroke-linejoin="round"></path>
+        <path d="M16 17.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FCCB63" stroke="#1D1A2B" stroke-width="1.2" stroke-linejoin="round"></path>
+      </svg>
+      <span class="nb-border-sm absolute -top-0.5 -right-0.5 bg-pink text-ink font-label text-label-sm rounded-full px-1.5 leading-tight">2</span>
+    </a>
+  </header>
+
+  <main class="relative px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+    <button type="button" id="q-pair" aria-label="Secret Pair Points sticker" class="nb-border-sm bg-ink text-pink rounded-full w-8 h-8 flex items-center justify-center absolute top-4 right-4 z-10 font-headline text-headline-md cursor-pointer">?</button>
+
+    <div>
+      <h1 class="font-headline text-headline-lg-mobile text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase mb-gutter-xs">PAIR THE UNPAIRABLE</h1>
+      <p class="font-body text-body-md text-ink">Mix any two shoes and wear the paradox.</p>
+    </div>
+
+    <!-- Side-by-Side Mismatch Studio -->
+    <div class="relative grid grid-cols-2 gap-gutter-md items-start">
+      <!-- Spinning Pink Flower with X in middle -->
+      <div class="absolute left-1/2 top-24 -translate-x-1/2 z-20 flex items-center justify-center pointer-events-none">
+        <svg class="flower-spin w-12 h-12" viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="#1D1A2B" stroke-width="2.5">
+            <circle cx="32" cy="14" r="9" fill="#F47CAB"></circle>
+            <circle cx="48" cy="23" r="9" fill="#F47CAB"></circle>
+            <circle cx="48" cy="41" r="9" fill="#F47CAB"></circle>
+            <circle cx="32" cy="50" r="9" fill="#F47CAB"></circle>
+            <circle cx="16" cy="41" r="9" fill="#F47CAB"></circle>
+            <circle cx="16" cy="23" r="9" fill="#F47CAB"></circle>
+            <circle cx="32" cy="32" r="10" fill="#FCCB63"></circle>
+          </g>
+        </svg>
+        <span class="absolute bg-butter-yellow rounded-full w-6 h-6 flex items-center justify-center font-headline text-headline-md text-ink">×</span>
+      </div>
+
+      <!-- Left Tile -->
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div id="left-box" class="nb-card arch-top w-full aspect-square bg-teal flex items-center justify-center p-gutter-sm overflow-hidden">
+          <img id="left-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0" alt="Left shoe" class="w-10/12 h-auto object-contain" data-stitch-original-src="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg">
+        </div>
+        <div class="flex items-center justify-between w-full gap-gutter-xs">
+          <button id="l-prev" type="button" aria-label="Previous left shoe" class="nb-pill bg-card-cream text-ink rounded-full w-7 h-7 flex items-center justify-center font-label text-label-md cursor-pointer">‹</button>
+          <span id="l-name" class="font-label text-label-sm uppercase text-center leading-tight">Pista Barfi Sneaker</span>
+          <button id="l-next" type="button" aria-label="Next left shoe" class="nb-pill bg-card-cream text-ink rounded-full w-7 h-7 flex items-center justify-center font-label text-label-md cursor-pointer">›</button>
+        </div>
+      </div>
+
+      <!-- Right Tile -->
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div id="right-box" class="nb-card arch-bottom w-full aspect-square bg-sky-blue flex items-center justify-center p-gutter-sm overflow-hidden">
+          <img id="right-img" src="https://lh3.googleusercontent.com/aida/ALJJyrApNcvkHh_U3HNZuXEmU55P5ozJidgWkwhATDCgNcLxUyMbae8viTixLqZ6WA7n6s5FO_AVpSq4Jd0tMdlPr3yVqBOVl-GP1-RnhfuQkA1Q8n9eHK81qA8KN69a-EQ2LVrLER4Zt7z8mYUOZ2TFTp3m4-rfeTKTp4lRLymrTrznDwZ9qb32jL3r0Es8wOO-8-zYAzzsYT7yIEssCVVlTUBZb8FifjxEmap1q782EQr319XTsHeotlsuP5M" alt="Right shoe" class="w-10/12 h-auto object-contain" data-stitch-original-src="d300417b9c0d2a72===../../uploads/jalebi-mary-jane-9897ec.jpg">
+        </div>
+        <div class="flex items-center justify-between w-full gap-gutter-xs">
+          <button id="r-prev" type="button" aria-label="Previous right shoe" class="nb-pill bg-card-cream text-ink rounded-full w-7 h-7 flex items-center justify-center font-label text-label-md cursor-pointer">‹</button>
+          <span id="r-name" class="font-label text-label-sm uppercase text-center leading-tight">Jalebi Mary Jane</span>
+          <button id="r-next" type="button" aria-label="Next right shoe" class="nb-pill bg-card-cream text-ink rounded-full w-7 h-7 flex items-center justify-center font-label text-label-md cursor-pointer">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Pills -->
+    <div class="flex flex-col gap-gutter-sm">
+      <button id="surprise-btn" type="button" class="nb-btn bg-butter-yellow text-ink rounded-full py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+        Surprise me
+      </button>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a id="shop-left-btn" href="../product-detail/ProductDetail.html" class="nb-btn bg-pink text-ink rounded-full py-gutter-sm text-center font-label text-label-md uppercase tabular-nums">Shop left · ₹3,999</a>
+        <a id="shop-right-btn" href="../product-detail/ProductDetail.html" class="nb-btn bg-butter-yellow text-ink rounded-full py-gutter-sm text-center font-label text-label-md uppercase tabular-nums">Shop right · ₹2,799</a>
+      </div>
+      <button type="button" class="nb-btn bg-lilac text-ink rounded-full py-gutter-sm font-label text-label-md uppercase cursor-pointer">
+        Share my mismatch on Instagram
+      </button>
+    </div>
+
+    <!-- Doxy Verdict Bubble -->
+    <div class="nb-card bg-card-cream text-ink rounded-xl p-gutter-md flex items-center gap-gutter-md">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-10 h-10 object-contain shrink-0" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+      <p id="verdict-text" class="font-body text-body-sm text-ink">
+        Sneaker plus Mary Jane? Lunch-break chaos and we love it.
+      </p>
+    </div>
+  </main>
+
+  <!-- Floating Doxy Button -->
+  <button type="button" aria-label="Ask Doxy" class="nb-btn fixed right-4 bottom-20 z-40 w-14 h-14 bg-pink text-ink rounded-full flex items-center justify-center cursor-pointer">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy_755EJFJdOIsDSKiC6XjIjwiP5X7oPdIzSRq9EjY0gTSO91RFrrw3DitMYLVUFxMFzIReA13Hv9yUBA7VG3nnGRoRNJ8X4O20RsLPT1Z08oNYn9-Op7eoZ7SK1sWFkO1sSG4qcyA4tAE0Rm-vP4UUwEgoXGM_h9lylDoPvMO8D78V9NZvCethipEQ5Il9pdCGvNoJCmj1mcNJZQtblDRW0oWdn89corTQkCVaypppBVpqcSoS_izaaY" alt="Doxy" class="w-9 h-9 object-contain" data-stitch-original-src="bbeed21884207d85===../../uploads/p-logo-02cde1.png">
+  </button>
+
+  <!-- Bottom Tab Bar (Pair Active) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40">
+    <div role="tablist" aria-label="Primary navigation" class="nb-tab-bar bg-light-surface px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs items-center">
+      <a href="../home/Home.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../shop/Shop.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm">Shop</span>
+      </a>
+      <a href="../pair/Pair.html" role="tab" aria-selected="true" class="nb-tab-active bg-butter-yellow text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">style</span>
+        <span class="font-label text-label-sm">Pair</span>
+      </a>
+      <a href="../play/Play.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">extension</span>
+        <span class="font-label text-label-sm">Play</span>
+      </a>
+      <a href="../club/Club.html" role="tab" aria-selected="false" class="text-ink rounded-full py-gutter-xs flex flex-col items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">stars</span>
+        <span class="font-label text-label-sm">Club</span>
+      </a>
+    </div>
+  </nav>
+
+  <script data-stitch-original-script="ee31df30659dc358===../../uploads/pista-barfi-sneaker-b4ad8f.jpg|||f36423cedaab3a99===../../uploads/kaju-katli-slide-b6c39b.jpg|||c6f50b906846c2bc===../../uploads/pista-glass-block-slide-aeb4fc.jpg|||9ceaef6b680f0765===../../uploads/kaju-katli-pointed-mule-005e6d.jpg|||f81ce68764263e69===../../uploads/rose-barfi-ballet-flat-510c8e.jpg|||d300417b9c0d2a72===../../uploads/jalebi-mary-jane-9897ec.jpg|||140e74745527e7dc===../../uploads/powder-blue-block-heel-827164.jpg|||db20fac29562bdae===../../uploads/jalebi-loafer-eda9b8.jpg">
+    const shoes = [
+      { name: 'Pista Barfi Sneaker', price: '₹3,999', bg: 'bg-teal', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBwv1SAGMs-WSyaOXH7FJlWkq9v5ZbESzK0dM4M2EJjBw1Ip_EeLR3p9FTVsaVcg3Fv5iLezfi5RJNznFmJf947qjXTxDdio4Xsrekoivk9281Iyth5d64Ik9wdvrxO0c85r7vRRipuu-hunV2vkmZGg1KhPhTNApH5hszZtiYBCGVoIpe-AtXlDXYyMXVQJOaxQqjUZXhFiz0x8jmtA3kKZguss33F9F9pptRson8NefZmib2Tg0dh7x0' },
+      { name: 'Kaju Katli Slide', price: '₹2,499', bg: 'bg-butter-yellow', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsLq3PNiW-0iIAOWusf7Zxx-3DO4d-kTE91hQB-9VFRNGgvOW9L08neBfBH-mVNNIqI944CZz6ISkiKoSHSbuLyym4IOtyByOMpLRSd_UMgW1LL3w3Aw_WGk-w_SfAiYdIpwIAl5OebMuuwHiadNs5ofPEmN9jJyqSS7gtcWeTWVEXsJIJQxg_Oz-8SG1aFpDTEKn-vTiapVdr9hkXISDe0YXg_B9F4zN1pSRMyZxl_QrWIIhSEjFt-DAE' },
+      { name: 'Pista Glass-Block Slide', price: '₹3,499', bg: 'bg-pink', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAJc6EYiFb7DuDRdt9s_HwvnfNiUbG93QEhg4PCtGNN_fNRus5yBXSRXKR39MbnslFbzxttKQBE3wAC6-bTqdGKBBbYRrWP8IcCIVTnOnc8eyoASXEwsScUz8wRx-CImDd1BUIN4uvdcvizNSgWmpUeIlVPNp1UKnePi38awCIPeeBetk-bL_xreUTh-DI-pSikbNxZRqgidLpFCBWsdNAbFmQ-wo9iKzYbiv6393fpC5p8S6G0sUnbBTlH' },
+      { name: 'Kaju Katli Pointed Mule', price: '₹2,999', bg: 'bg-lilac', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC_1rcyagniwiWEG8dtcx6s_NN_DIsXNz-_1yBWPbWsz8wHk3bd6LZBoujhToTpAVzctqw2W__4MXti619b9JRjXwf0v70vaCVmgrIMkdnnJ_6EBpSxuEVkfKL1P-XzEGQ69teR_cfvB7j4-urz8Nw0R6Cxx-WjGAxuxCyi638zY8EQ0NvwRYGpPSOhDnKgmBWAfoq_rzm0m3TWwFmWBThZyQYs8MiH0-Vy1xVyPMwbNj87k4cL-mMtWvvf' },
+      { name: 'Rose Barfi Ballet Flat', price: '₹2,499', bg: 'bg-peach', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAAXPrTJT0y5knn7M5oOLmnUSUD40RMbiqAm7chrxaPMD8dmnVb1J-waGosJ4Vge53KqJFq351ygFXNSRKcM71aHrkZtYSrDZtUhuFT6zxZQrE9_uyvqj2p2RRhUj9BX51LN3MOUXUlUoocKSJbbx4bb1z_pkGGKWT6QBZGTsNAGI0GSUETJ5bkCyFu-WJ2z8bkcsq506Fv0CEYe7BXIepgU_7Iq0LMCE-rSqJk_RyV_5RfO6bEdOtKKTka' },
+      { name: 'Jalebi Mary Jane', price: '₹2,799', bg: 'bg-sky-blue', img: 'https://lh3.googleusercontent.com/aida/ALJJyrApNcvkHh_U3HNZuXEmU55P5ozJidgWkwhATDCgNcLxUyMbae8viTixLqZ6WA7n6s5FO_AVpSq4Jd0tMdlPr3yVqBOVl-GP1-RnhfuQkA1Q8n9eHK81qA8KN69a-EQ2LVrLER4Zt7z8mYUOZ2TFTp3m4-rfeTKTp4lRLymrTrznDwZ9qb32jL3r0Es8wOO-8-zYAzzsYT7yIEssCVVlTUBZb8FifjxEmap1q782EQr319XTsHeotlsuP5M' },
+      { name: 'Powder Blue Block Heel', price: '₹3,799', bg: 'bg-candy-pink', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7llvhBkhUmmEq9hR6Zb-AeBtPrDuVFywRVLco_6tCSB9SFAGtjig3oYPAWlBd6URdtpb_J9CxHbpVlZf-EuxyfN-sdnj1JNgwkIgiTRCUAam5KcrvK6_F66zCcpOBZUjsrONQ48HY2rzu6Oek_oTKWhOoVnlmbiz-XZTJRCPVMPlJ5fOLOsnu-4SYIoZlw9VFu2KRbjFBq_G4qLdphqGRp8invVQzUfyAbLFwrEPRBAcRDXMJEIEwP540' },
+      { name: 'Jalebi Loafer', price: '₹2,999', bg: 'bg-light-butter', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB5qS1r5p-chis0ZmH-MR7hXPwaUzrfouvLdlMdJvEIcnVxeVwOXA2InDJB3fNGUOErR_U62seRG_19zjDV1FjmFpUdQ8gWrR6xgKb7_fFFRI8S8Fr79HgTYvvCp-JX6dHBaR0P0_KK6AoITFKYJhzNt3Y3BJHFEfgaXAkY55paGY17OVT017fb-5o10ZRK-UaE0B7NRPXBdHpGeGFElvcxq1xqdg_mbKziEqsEqqpfCCsWkGlJSLVAXdU' }
+    ];
+    let li = 0, ri = 5;
+    function sync() {
+      const L = shoes[li], R = shoes[ri];
+      document.getElementById('left-img').src = L.img;
+      document.getElementById('l-name').textContent = L.name;
+      document.getElementById('left-box').className = `nb-card arch-top w-full aspect-square ${L.bg} flex items-center justify-center p-gutter-sm overflow-hidden`;
+      document.getElementById('shop-left-btn').textContent = `Shop left · ${L.price}`;
+      document.getElementById('right-img').src = R.img;
+      document.getElementById('r-name').textContent = R.name;
+      document.getElementById('right-box').className = `nb-card arch-bottom w-full aspect-square ${R.bg} flex items-center justify-center p-gutter-sm overflow-hidden`;
+      document.getElementById('shop-right-btn').textContent = `Shop right · ${R.price}`;
+    }
+    document.getElementById('l-prev').addEventListener('click', () => { li = (li + 7) % 8; sync(); });
+    document.getElementById('l-next').addEventListener('click', () => { li = (li + 1) % 8; sync(); });
+    document.getElementById('r-prev').addEventListener('click', () => { ri = (ri + 7) % 8; sync(); });
+    document.getElementById('r-next').addEventListener('click', () => { ri = (ri + 1) % 8; sync(); });
+    document.getElementById('surprise-btn').addEventListener('click', () => {
+      li = Math.floor(Math.random() * 8);
+      ri = (li + 1 + Math.floor(Math.random() * 7)) % 8;
+      sync();
+    });
+  </script>
+
+
+</body></html>

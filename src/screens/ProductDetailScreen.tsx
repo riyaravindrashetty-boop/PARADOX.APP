@@ -1,0 +1,209 @@
+import React, { useEffect, useState } from 'react';
+import { PRODUCTS } from '../data/catalog';
+import { useApp } from '../context/AppContext';
+import {
+  AnnouncementMarquee,
+  DoxyFab,
+  MainHeader,
+  SafeImage,
+} from '../components/Chrome';
+
+const SIZES = [36, 37, 38, 39, 40, 41];
+
+export function ProductDetailScreen() {
+  const { selectedProductSlug, navigate, addToBag, showToast } = useApp();
+  const product = PRODUCTS.find((p) => p.slug === selectedProductSlug) ?? PRODUCTS[5];
+  const [selectedSize, setSelectedSize] = useState<number | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    setSelectedSize(null);
+    setActiveSlide(0);
+  }, [product.slug]);
+
+  const pairedProducts = product.pairWithSlugs
+    .map((slug) => PRODUCTS.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const handleAddToBag = () => {
+    if (!selectedSize) {
+      showToast('Pick a size first');
+      return;
+    }
+    addToBag(product.slug, selectedSize);
+    showToast(`Added ${product.name} (EU ${selectedSize}) to bag`);
+  };
+
+  const slideTransforms = [
+    'scale-100',
+    'scale-110 -rotate-2',
+    'scale-110 rotate-2',
+  ];
+
+  return (
+    <div className="min-h-screen pb-16">
+      <AnnouncementMarquee />
+      <MainHeader
+        backLabel={`← Shop / ${product.cat}`}
+        onBack={() => navigate('shop')}
+      />
+
+      <main className="max-w-5xl mx-auto px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+          {/* Arch-Framed Product Image */}
+          <div className="flex flex-col items-center gap-gutter-sm w-full">
+            <div
+              className={`nb-hero-arch ${product.bg} w-full aspect-square overflow-hidden`}
+            >
+              <SafeImage
+                src={product.img}
+                alt={product.name}
+                className={`w-full h-full object-cover transition-transform duration-200 ${slideTransforms[activeSlide]}`}
+                fallbackLabel={product.name}
+              />
+            </div>
+            <div className="flex gap-gutter-xs" role="tablist" aria-label="Product angles">
+              {[0, 1, 2].map((idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`View angle ${idx + 1}`}
+                  className={`w-3 h-3 rounded-full cursor-pointer ${
+                    activeSlide === idx ? 'bg-ink' : 'bg-card-cream nb-border-sm'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Contiguous Purchase Module */}
+          <div className="flex flex-col gap-gutter-lg">
+            {/* Title + Price + Description */}
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-start justify-between gap-gutter-sm">
+                <h1 className="font-display text-display-lg-mobile text-ink uppercase">
+                  {product.name}
+                </h1>
+                <span className="nb-pill bg-butter-yellow text-ink font-price text-price-pill rounded-full px-gutter-lg py-gutter-xs shrink-0 tabular-nums">
+                  {product.label}
+                </span>
+              </div>
+              <p className="font-body text-body-md text-ink">{product.description}</p>
+            </div>
+
+            {/* Size Selector */}
+            <div>
+              <p className="font-label text-label-md text-ink uppercase mb-gutter-sm">
+                Size (EU)
+              </p>
+              <div className="flex flex-wrap gap-gutter-sm">
+                {SIZES.map((size) => {
+                  const active = selectedSize === size;
+                  return (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => setSelectedSize(size)}
+                      className={`${
+                        active ? 'nb-pill bg-pink' : 'nb-border-sm bg-card-cream'
+                      } w-12 h-12 rounded-full text-ink font-label text-label-md cursor-pointer tabular-nums`}
+                    >
+                      {size}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Add to Bag CTA */}
+            <button
+              type="button"
+              onClick={handleAddToBag}
+              className="nb-btn w-full bg-pink text-ink rounded-full py-gutter-md font-label text-label-lg uppercase cursor-pointer"
+            >
+              Add to bag
+            </button>
+
+            {/* Accordions */}
+            <div className="flex flex-col">
+              <details open className="py-gutter-md border-t-[2.5px] border-ink">
+                <summary className="font-label text-label-lg uppercase cursor-pointer">
+                  Comfort
+                </summary>
+                <p className="font-body text-body-sm text-ink mt-gutter-xs">
+                  {product.comfortNote}
+                </p>
+              </details>
+              <details className="py-gutter-md border-t-[2.5px] border-ink">
+                <summary className="font-label text-label-lg uppercase cursor-pointer">
+                  Quality
+                </summary>
+                <p className="font-body text-body-sm text-ink mt-gutter-xs">
+                  {product.qualityNote}
+                </p>
+              </details>
+              <details className="py-gutter-md border-t-[2.5px] border-b-[2.5px] border-ink">
+                <summary className="font-label text-label-lg uppercase cursor-pointer">
+                  Design
+                </summary>
+                <p className="font-body text-body-sm text-ink mt-gutter-xs">
+                  {product.designNote}
+                </p>
+              </details>
+            </div>
+
+            {/* Ask Doxy Chip */}
+            <button
+              type="button"
+              onClick={() =>
+                navigate('doxy-chat', {
+                  doxyPrompt: `How should I style and pair the ${product.name}?`,
+                })
+              }
+              className="nb-pill bg-lilac text-ink rounded-full px-gutter-lg py-gutter-sm font-label text-label-sm self-start cursor-pointer"
+            >
+              Not sure what to wear it with? Ask Doxy
+            </button>
+          </div>
+        </div>
+
+        {/* PAIR IT WITH */}
+        <section className="pt-gutter-sm">
+          <h2 className="font-headline text-headline-md text-teal bg-ink rounded-full px-gutter-lg py-gutter-xs inline-block uppercase mb-gutter-md">
+            PAIR IT WITH
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            {pairedProducts.map((item) => (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => navigate('product', { productSlug: item.slug })}
+                className="flex flex-col text-left cursor-pointer group"
+              >
+                <div
+                  className={`nb-card relative aspect-square w-full ${item.bg} rounded-xl overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5`}
+                >
+                  <span className="nb-pill absolute z-10 top-gutter-xs right-gutter-xs bg-butter-yellow text-ink font-price text-label-sm rounded-full px-gutter-sm tabular-nums">
+                    {item.label}
+                  </span>
+                  <SafeImage
+                    src={item.img}
+                    alt={item.name}
+                    className="w-full h-full object-cover"
+                    fallbackLabel={item.name}
+                  />
+                </div>
+                <span className="font-label text-label-sm uppercase mt-gutter-xs text-ink">
+                  {item.name}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <DoxyFab aboveTabBar={false} />
+    </div>
+  );
+}

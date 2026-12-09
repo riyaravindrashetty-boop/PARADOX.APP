@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAIRADOX — Doxy Chat (First Open)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04027f40682ce3b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-bg': '#F7F0DC',
+        'card-cream': '#FFFAF0',
+        'ink': '#1D1A2B',
+        'teal': '#7FB3AE',
+        'butter-yellow': '#FCCB63',
+        'pink': '#F47CAB',
+        'plum-outline': '#8B2A5B',
+        'lilac': '#A9A6EA',
+        'sky-blue': '#7CC6F2',
+        'peach': '#FBB99A',
+        'candy-pink': '#F6A8CB',
+        'light-butter': '#F4F27A',
+        'light-primary': '#FCCB63',
+        'light-on-primary': '#1D1A2B',
+        'light-secondary': '#7FB3AE',
+        'light-on-secondary': '#1D1A2B',
+        'light-tertiary': '#F47CAB',
+        'light-on-tertiary': '#1D1A2B',
+        'light-surface': '#F7F0DC',
+        'light-on-surface': '#1D1A2B',
+        'light-surface-container': '#FFFAF0',
+        'light-on-surface-variant': '#1D1A2B',
+        'light-outline': '#1D1A2B',
+        'dark-primary': '#FCCB63',
+        'dark-on-primary': '#1D1A2B',
+        'dark-secondary': '#7FB3AE',
+        'dark-on-secondary': '#1D1A2B',
+        'dark-tertiary': '#F47CAB',
+        'dark-on-tertiary': '#1D1A2B',
+        'dark-surface': '#1F1A2B',
+        'dark-on-surface': '#F7F0DC',
+        'dark-surface-container': '#2A2438',
+        'dark-on-surface-variant': '#F7F0DC',
+        'dark-outline': '#F7F0DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bagel Fat One"', 'sans-serif'],
+        'headline': ['"Bagel Fat One"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'price': ['"Bagel Fat One"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'price-pill': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '150ms',
+        'shoe-bob': '3600ms',
+        'flower-spin': '14000ms',
+        'section-enter': '500ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'shoe-bob': '0ms',
+        'flower-spin': '0ms',
+        'section-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'shoe-bob': 'ease-in-out',
+        'flower-spin': 'linear',
+        'section-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :root { --line: #1D1A2B; }
+    .nb-border-sm { border: 2.5px solid var(--line); }
+    .nb-btn { border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+    .nb-card { border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); }
+    .nb-pill { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
+    .nb-header { border-bottom: 3px solid var(--line); }
+    .doxy-dots {
+      background-color: #F7F0DC;
+      background-image: radial-gradient(rgba(127, 179, 174, 0.18) 2px, transparent 2.5px);
+      background-size: 28px 28px;
+    }
+    .bubble-doxy {
+      border: 2.5px solid #1D1A2B;
+      border-radius: 18px 18px 18px 4px;
+      box-shadow: 3px 3px 0 #1D1A2B;
+    }
+    .bubble-user {
+      border: 2.5px solid #1D1A2B;
+      border-radius: 18px 18px 4px 18px;
+      box-shadow: 3px 3px 0 #1D1A2B;
+    }
+  </style>
+</head>
+<body class="doxy-dots text-ink font-body min-h-screen flex flex-col">
+
+  <!-- Chat Header -->
+  <header class="nb-header sticky top-0 z-40 bg-light-surface px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+    <a href="../home/Home.html" aria-label="Close chat" class="nb-btn bg-card-cream text-ink rounded-full w-10 h-10 flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined">close</span>
+    </a>
+
+    <div class="flex items-center gap-gutter-sm flex-1 min-w-0">
+      <!-- Doxy Chubby Sticker SVG Avatar (40px, teal ring) -->
+      <div class="nb-border-sm w-10 h-10 rounded-full bg-teal flex items-center justify-center shrink-0 overflow-hidden">
+        <svg class="w-9 h-9" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M22 22c0-7 5-12 12-12 8 0 13 5 13 12 0 6-5 9-9 11-3 2-4 4-4 7v2h-8v-3c0-5 2-9 7-12 3-2 5-4 5-6 0-3-2-5-5-5-3 0-5 2-5 5z" fill="#7FB3AE" stroke="#1D1A2B" stroke-width="3" stroke-linejoin="round"></path>
+          <circle cx="29" cy="20" r="3.2" fill="#FFFAF0" stroke="#1D1A2B" stroke-width="1.5"></circle>
+          <circle cx="38" cy="20" r="3.2" fill="#FFFAF0" stroke="#1D1A2B" stroke-width="1.5"></circle>
+          <circle cx="29.5" cy="20" r="1.4" fill="#1D1A2B"></circle>
+          <circle cx="38.5" cy="20" r="1.4" fill="#1D1A2B"></circle>
+          <circle cx="26" cy="24" r="2.2" fill="#F47CAB"></circle>
+          <circle cx="41" cy="24" r="2.2" fill="#F47CAB"></circle>
+          <path d="M30 25q3.5 3 7 0" fill="none" stroke="#1D1A2B" stroke-width="2" stroke-linecap="round"></path>
+          <ellipse cx="26" cy="52" rx="5.5" ry="3.5" fill="#F47CAB" stroke="#1D1A2B" stroke-width="2.2"></ellipse>
+          <ellipse cx="37" cy="52" rx="5.5" ry="3.5" fill="#FCCB63" stroke="#1D1A2B" stroke-width="2.2"></ellipse>
+        </svg>
+      </div>
+
+      <div class="min-w-0">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-pink bg-ink rounded-full px-gutter-md py-0.5 uppercase leading-none">DOXY</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-butter-yellow nb-border-sm inline-block" title="Online"></span>
+        </div>
+        <p class="font-body text-label-sm text-ink truncate mt-0.5">Pairadox&#39;s resident question mark</p>
+      </div>
+    </div>
+
+    <button id="reset-btn" type="button" aria-label="Start over" class="nb-btn bg-card-cream text-ink rounded-full w-10 h-10 flex items-center justify-center shrink-0 cursor-pointer">
+      <span class="material-symbols-outlined">refresh</span>
+    </button>
+  </header>
+
+  <!-- Chat Messages -->
+  <main id="chat-feed" class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md pb-24">
+    <!-- State A: First Open -->
+    <div class="flex items-end gap-gutter-sm max-w-xs">
+      <div class="bubble-doxy bg-card-cream text-ink p-gutter-md">
+        <p class="font-body text-body-md text-ink">
+          Hiii! I&#39;m Doxy ✦ Pairadox&#39;s resident question mark. Ask me anything, or let me pair you with your perfect mismatch!
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick-Reply Chips -->
+    <div id="chip-row" class="flex flex-wrap gap-gutter-sm">
+      <button type="button" data-chip="Pair me up" class="nb-pill bg-butter-yellow text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Pair me up</button>
+      <button type="button" data-chip="Under ₹2,500" class="nb-pill bg-lilac text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Under ₹2,500</button>
+      <button type="button" data-chip="What&#39;s the Club?" class="nb-pill bg-sky-blue text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">What&#39;s the Club?</button>
+      <button type="button" data-chip="Spot a ?" class="nb-pill bg-peach text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Spot a ?</button>
+      <button type="button" data-chip="Classic Florals" class="nb-pill bg-teal text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Classic Florals</button>
+      <button type="button" data-chip="Our story" class="nb-pill bg-card-cream text-ink rounded-full px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer">Our story</button>
+    </div>
+  </main>
+
+  <!-- Bottom Input Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-light-surface px-page-margin py-gutter-sm" style="border-top: 3px solid var(--line);">
+    <form id="chat-form" class="flex items-center gap-gutter-sm">
+      <input id="chat-input" type="text" placeholder="Ask Doxy anything…" aria-label="Ask Doxy anything" class="nb-border-sm bg-card-cream text-ink rounded-full px-gutter-lg py-gutter-xs flex-1 font-body text-body-sm">
+      <button type="submit" aria-label="Send message" class="nb-btn w-10 h-10 rounded-full bg-butter-yellow text-ink flex items-center justify-center shrink-0 cursor-pointer">
+        <span class="material-symbols-outlined">arrow_upward</span>
+      </button>
+    </form>
+  </footer>
+
+  <script>
+    const feed = document.getElementById('chat-feed');
+    const chipRow = document.getElementById('chip-row');
+    const input = document.getElementById('chat-input');
+
+    const replies = {
+      "Pair me up": "Ooh, yes! Where are we headed?",
+      "Under ₹2,500": "Two hand-embroidered picks under ₹2,500: the Kaju Katli Slide and the Rose Barfi Ballet Flat, both ₹2,499. Kaju-st right?",
+      "What's the Club?": "The Pairadox Club has three levels: Curious ?, Bold ! and Paradox ∞. Spend ₹5,000 on a single order and your Curious ? card switches on. Every ₹15 you spend earns 1 Pair Point.",
+      "Spot a ?": "Psst. There's a hidden ? at the top of Home, in Pair the unpairable, in the Journal corner and in the Pair tab. Every find is 5 Pair Points. Go hunt!",
+      "Classic Florals": "Classic Florals lands in February: thread-embroidered florals and paisley on a cream base. Tap Notify me on any pair and I'll put you on the waitlist.",
+      "Our story": "Pairadox is the unlikely pair of Indian craft and everyday fashion. The P, the ∞ and the ? in our logo stand for the brand, limitless possibilities and curiosity. (I'm the ?, obviously.)"
+    };
+
+    function addBubble(text, isUser) {
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex items-end gap-gutter-sm max-w-xs';
+      const b = document.createElement('div');
+      b.className = isUser ? 'bubble-user bg-pink text-ink p-gutter-md max-w-xs' : 'bubble-doxy bg-card-cream text-ink p-gutter-md';
+      b.innerHTML = `<p class="font-body text-body-md text-ink">${text}</p>`;
+      wrap.appendChild(b);
+      feed.insertBefore(wrap, chipRow);
+    }
+
+    function respond(query) {
+      addBubble(query, true);
+      const q = query.trim();
+      let ans = replies[q];
+      if (!ans) {
+        const lower = q.toLowerCase();
+        if (q === '?') ans = "You rang? Fun fact: I'm the ? from the logo <3";
+        else if (lower.includes('discount') || lower.includes('offer') || lower.includes('code')) ans = "New here? Use code SOLEMATE for 30% off your first purchase. Join the newsletter and you're officially a Sole Mate <3";
+        else if (lower.includes('size') || lower.includes('fit')) ans = "Our sizes run EU 36 to 41. I don't have fit notes yet, so if you're between sizes, tap Write to us and the team will help you pick.";
+        else if (lower.includes('paradox')) ans = "A paradox is something that shouldn't exist, yet does. Like a question mark that sells shoes ✦";
+        else if (lower.includes('bye') || lower.includes('thanks')) ans = "Go make something unexpected. I'll be right here <3";
+        else ans = "Ha! I'm just a very shoe-obsessed question mark. Ask me about pairs, points or our story!";
+      }
+      setTimeout(() => addBubble(ans, false), 220);
+    }
+
+    document.querySelectorAll('[data-chip]').forEach(btn => {
+      btn.addEventListener('click', () => respond(btn.dataset.chip));
+    });
+    document.getElementById('chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!input.value.trim()) return;
+      respond(input.value.trim());
+      input.value = '';
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => location.reload());
+  </script>
+
+
+</body></html>
