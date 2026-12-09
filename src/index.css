@@ -110,7 +110,7 @@
   box-shadow: 6px 6px 0 var(--line);
   border-radius: 20px;
 }
-.nb-tab-bar { border-top: 3px solid var(--line); }
+.nb-tab-bar { border-top: 3px solid var(--line); padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
 .nb-tab-active { border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
 .nb-header { border-bottom: 3px solid var(--line); }
 .member-card {
