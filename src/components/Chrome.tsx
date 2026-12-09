@@ -16,6 +16,10 @@ export function SafeImage({
   fallbackLabel?: string;
 }) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc =
+    src.startsWith('/') && !src.startsWith('//')
+      ? import.meta.env.BASE_URL.replace(/\/$/, '') + src
+      : src;
 
   useEffect(() => {
     setFailed(false);
@@ -40,7 +44,7 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
